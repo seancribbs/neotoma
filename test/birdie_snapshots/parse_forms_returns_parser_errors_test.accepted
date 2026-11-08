@@ -1,0 +1,10 @@
+---
+version: 2.0.2
+title: parse_forms_returns_parser_errors_test
+file: ./test/neotoma/syntax_test.gleam
+test_name: parse_forms_returns_parser_errors_test
+---
+Error(ParserError(
+  "bad attribute",
+  LineAndColumn(2, 17),
+))

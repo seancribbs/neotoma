@@ -1,0 +1,10 @@
+---
+version: 2.0.2
+title: parse_forms_returns_scanner_errors_test
+file: ./test/neotoma/syntax_test.gleam
+test_name: parse_forms_returns_scanner_errors_test
+---
+Error(ScannerError(
+  Unterminated("string "foo""),
+  LineAndColumn(1, 5),
+))

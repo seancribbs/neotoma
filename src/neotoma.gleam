@@ -1,9 +1,10 @@
-import neotoma/code
+import gleam/int
 import gleam/io
 import gleam/list
 import gleam/option
 import gleam/result
 import gleam/string
+import neotoma/code
 import neotoma/ir/grammar as g
 import neotoma/passes/concrete_erlang
 import neotoma/passes/expand_charclasses
@@ -28,9 +29,12 @@ pub fn main() -> Nil {
           expr: g.Sequence(
             [
               g.Primary(g.Atomic(g.Terminal(g.String("(")))),
-              g.Primary(
-                g.Labeled(g.Primary(g.OneOrMore(g.Primary(g.Atomic(g.Nonterminal("inner"))))), "Inner"),
-              ),
+              g.Primary(g.Labeled(
+                g.Primary(
+                  g.OneOrMore(g.Primary(g.Atomic(g.Nonterminal("inner")))),
+                ),
+                "Inner",
+              )),
               g.Primary(g.Atomic(g.Terminal(g.String(")")))),
             ],
             option.Some(code.Unparsed("Inner")),
@@ -62,7 +66,14 @@ pub fn main() -> Nil {
     let g = simplify.simplify(g1)
     let memos = memo_analysis.memo_analysis(g)
 
-    use phase2 <- result.map(process_code_blocks.process_code_blocks(g), _)
+    use phase2 <-
+      result.map(
+        result.map_error(
+          process_code_blocks.process_code_blocks(g),
+          handle_parse_errors,
+        ),
+        _,
+      )
 
     phase2
     |> generate_abstract.generate_abstract_module(memos)
@@ -72,4 +83,50 @@ pub fn main() -> Nil {
   }
 
   Nil
+}
+
+fn handle_parse_errors(parse_error: syntax.ParseError) -> Nil {
+  let format_location = fn(loc) {
+    case loc {
+      syntax.Line(l) -> "line " <> int.to_string(l)
+      syntax.LineAndColumn(line:, column:) ->
+        "line " <> int.to_string(line) <> " column " <> int.to_string(column)
+    }
+  }
+  let #(message, location) = case parse_error {
+    syntax.ParserError(message, location) -> #(
+      "Parser error " <> message,
+      location,
+    )
+    syntax.ScannerError(syntax.Illegal(string), location) -> #(
+      "Scanner error: illegal " <> string,
+      location,
+    )
+    syntax.ScannerError(syntax.Unterminated(string), location) -> #(
+      "Scanner error: unterminated " <> string,
+      location,
+    )
+    syntax.ScannerError(syntax.Indentation, location) -> #(
+      "Scanner error: indentation",
+      location,
+    )
+    syntax.ScannerError(syntax.WhiteSpace, location) -> #(
+      "Scanner error: whitespace",
+      location,
+    )
+    syntax.ScannerError(syntax.StringConcat, location) -> #(
+      "Scanner error: string concat",
+      location,
+    )
+    syntax.ScannerError(syntax.Base(string), location) -> #(
+      "Scanner error: base " <> string,
+      location,
+    )
+    syntax.ScannerError(syntax.Unknown(string), location) -> #(
+      "Scanner error: " <> string,
+      location,
+    )
+  }
+
+  io.println(message <> " @ " <> format_location(location))
 }

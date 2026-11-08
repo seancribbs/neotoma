@@ -31,7 +31,13 @@ pub fn process_code_blocks_parses_top_level_code_test() {
       ),
     ],
     top_level_code: option.Some(
-      "unescape(Input) -> string:replace(unicode:characters_to_binary(Input), <<\"..\">>, <<\".\">>, all).",
+      "
+
+
+      unescape(Input) -> string:replace(unicode:characters_to_binary(Input), <<\"..\">>, <<\".\">>, all).
+
+
+      ",
     ),
   )
   |> pre_passes

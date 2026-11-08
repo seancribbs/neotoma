@@ -6,7 +6,9 @@ import neotoma/ir/norep as g
 import neotoma/ir/norep_code as out
 import neotoma/syntax
 
-pub fn process_code_blocks(input: g.Grammar) -> Result(out.Grammar, Nil) {
+pub fn process_code_blocks(
+  input: g.Grammar,
+) -> Result(out.Grammar, syntax.ParseError) {
   use top_level_code <- result.try(parse_forms(input.top_level_code))
   use rules <- result.map(list.try_map(input.rules, parse_rule_code))
   out.Grammar(name: input.name, rules:, top_level_code:)
@@ -14,7 +16,7 @@ pub fn process_code_blocks(input: g.Grammar) -> Result(out.Grammar, Nil) {
 
 fn parse_forms(
   top_level_code: option.Option(String),
-) -> Result(option.Option(code.TopLevelCode), Nil) {
+) -> Result(option.Option(code.TopLevelCode), syntax.ParseError) {
   case top_level_code {
     option.Some(str) -> {
       str
@@ -26,18 +28,18 @@ fn parse_forms(
   }
 }
 
-fn parse_rule_code(definition: g.Definition) -> Result(out.Definition, Nil) {
+fn parse_rule_code(definition: g.Definition) -> Result(out.Definition, syntax.ParseError) {
   use expr <- result.map(parse_expr_code(definition.expr))
   out.Definition(name: definition.name, expr:)
 }
 
-fn parse_expr_code(expr: g.Expression) -> Result(out.Expression, Nil) {
+fn parse_expr_code(expr: g.Expression) -> Result(out.Expression, syntax.ParseError) {
   case expr {
     g.Primary(primary:) -> result.map(parse_primary_code(primary), out.Primary)
     g.Sequence(exprs:, code:) -> {
       use exprs <- result.try(list.try_map(exprs, parse_expr_code))
       case option.map(code, parse_inline_code) {
-        option.Some(Error(Nil)) -> Error(Nil)
+        option.Some(Error(err)) -> Error(err)
         option.Some(Ok(parsed_code)) ->
           Ok(out.Sequence(exprs:, code: option.Some(parsed_code)))
         option.None -> Ok(out.Sequence(exprs, option.None))
@@ -48,7 +50,7 @@ fn parse_expr_code(expr: g.Expression) -> Result(out.Expression, Nil) {
   }
 }
 
-fn parse_primary_code(primary: g.Primary) -> Result(out.Primary, Nil) {
+fn parse_primary_code(primary: g.Primary) -> Result(out.Primary, syntax.ParseError) {
   case primary {
     g.Atomic(g.Nonterminal(name:)) -> Ok(out.Atomic(out.Nonterminal(name:)))
     g.Atomic(g.Terminal(kind: g.Anything)) ->
@@ -81,7 +83,9 @@ fn transform_char_class(
   }
 }
 
-fn parse_inline_code(code: code.Code) -> Result(code.ParsedCode, Nil) {
+fn parse_inline_code(
+  code: code.Code,
+) -> Result(code.ParsedCode, syntax.ParseError) {
   case code {
     code.Unparsed(str) -> syntax.parse_exprs(str) |> result.map(code.Parsed)
     code.Generated(contents) -> Ok(code.GeneratedCode(contents))

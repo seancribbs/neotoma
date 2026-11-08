@@ -4,6 +4,27 @@ import gleam/erlang/charlist
 /// Equivalent to erl_syntax:syntaxTree() type
 pub type SyntaxTree
 
+pub type ParseError {
+  ParserError(String, Location)
+  ScannerError(ScannerError, Location)
+}
+
+pub type Location {
+  Line(Int)
+  LineAndColumn(line: Int, column: Int)
+}
+
+// Errors that can come from the scanner and parser
+pub type ScannerError {
+  Illegal(String)
+  Unterminated(String)
+  Indentation
+  WhiteSpace
+  StringConcat
+  Base(String)
+  Unknown(String)
+}
+
 // attribute/2
 @external(erlang, "erl_syntax", "attribute")
 pub fn attribute(name: SyntaxTree, args: List(SyntaxTree)) -> SyntaxTree
@@ -123,10 +144,10 @@ pub fn plus_operator() -> SyntaxTree
 pub fn block_expr(exprs: List(SyntaxTree)) -> SyntaxTree
 
 @external(erlang, "neotoma_ffi", "parse_exprs")
-pub fn parse_exprs(str: String) -> Result(List(SyntaxTree), Nil)
+pub fn parse_exprs(str: String) -> Result(List(SyntaxTree), ParseError)
 
 @external(erlang, "erl_syntax", "nil")
 pub fn empty_list() -> SyntaxTree
 
 @external(erlang, "neotoma_ffi", "parse_forms")
-pub fn parse_forms(str: String) -> Result(List(SyntaxTree), Nil)
+pub fn parse_forms(str: String) -> Result(List(SyntaxTree), ParseError)

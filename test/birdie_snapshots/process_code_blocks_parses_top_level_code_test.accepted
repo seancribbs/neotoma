@@ -1,0 +1,144 @@
+---
+version: 2.0.2
+title: process_code_blocks_parses_top_level_code_test
+---
+Grammar(
+  "process_code_blocks_parses_top_level_code_test",
+  [
+    Definition(
+      "start",
+      Sequence(
+        [
+          Primary(Labeled(
+            Primary(Atomic(Nonterminal("dot_plus"))),
+            "String",
+          )),
+        ],
+        Some(Parsed([
+          Call(
+            1,
+            Atom(1, Unescape),
+            [
+              Var(
+                1,
+                atom.create("String"),
+              ),
+            ],
+          ),
+        ])),
+      ),
+    ),
+    Definition(
+      "dot_plus",
+      Choice([
+        Sequence(
+          [
+            Primary(Labeled(
+              Primary(Atomic(Terminal(Anything))),
+              "Head",
+            )),
+            Primary(Labeled(
+              Primary(Atomic(Nonterminal("dot_plus"))),
+              "Tail",
+            )),
+          ],
+          Some(GeneratedCode(Cons(
+            Variable("Head"),
+            Variable("Tail"),
+          ))),
+        ),
+        Sequence(
+          [
+            Primary(Labeled(
+              Primary(Atomic(Terminal(Anything))),
+              "Item",
+            )),
+          ],
+          Some(GeneratedCode(ListExpr([
+            Variable("Item"),
+          ]))),
+        ),
+      ]),
+    ),
+  ],
+  Some(TopLevelCode([
+    Function(
+      #(4, 7),
+      Unescape,
+      1,
+      [
+        Clause(
+          #(4, 7),
+          [
+            Var(
+              #(4, 16),
+              atom.create("Input"),
+            ),
+          ],
+          [],
+          [
+            Call(
+              #(4, 26),
+              Remote(
+                #(4, 32),
+                Atom(#(4, 26), String),
+                Atom(#(4, 33), Replace),
+              ),
+              [
+                Call(
+                  #(4, 41),
+                  Remote(
+                    #(4, 48),
+                    Atom(
+                      #(4, 41),
+                      Unicode,
+                    ),
+                    Atom(
+                      #(4, 49),
+                      CharactersToBinary,
+                    ),
+                  ),
+                  [
+                    Var(
+                      #(4, 70),
+                      atom.create("Input"),
+                    ),
+                  ],
+                ),
+                Bin(
+                  #(4, 78),
+                  [
+                    BinElement(
+                      #(4, 80),
+                      String(
+                        #(4, 80),
+                        [46, 46],
+                      ),
+                      Default,
+                      Default,
+                    ),
+                  ],
+                ),
+                Bin(
+                  #(4, 88),
+                  [
+                    BinElement(
+                      #(4, 90),
+                      String(
+                        #(4, 90),
+                        [46],
+                      ),
+                      Default,
+                      Default,
+                    ),
+                  ],
+                ),
+                Atom(#(4, 97), All),
+              ],
+            ),
+          ],
+        ),
+      ],
+    ),
+  ])),
+)
