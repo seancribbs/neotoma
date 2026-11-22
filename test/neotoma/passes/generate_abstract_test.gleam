@@ -295,6 +295,34 @@ pub fn generate_abstract_memoization_test() {
   |> birdie.snap(title: "generate abstract memoization")
 }
 
+pub fn generate_abstract_switch_test() {
+  let g =
+    g.Grammar(
+      name: "generate_abstract_switch_test",
+      rules: [
+        g.Definition(
+          "top",
+          g.Primary(
+            g.Switch([
+              #("new", option.None),
+              #("neoverse", option.None),
+              #("neov", option.None),
+              #("neotoma", option.None),
+              #("neon-lights", option.None),
+              #("neon", option.None),
+              #("neo", option.None),
+              #("nee", option.None),
+            ]),
+          ),
+        ),
+      ],
+      top_level_code: option.None,
+    )
+  gen.generate_abstract_module(g, set.from_list([]))
+  |> pprint.format
+  |> birdie.snap(title: "generate_abstract_switch_test")
+}
+
 fn default_success(value, remainder, position, memo) {
   [
     a.Tuple([

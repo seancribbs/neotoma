@@ -2,8 +2,8 @@ import gleam/list
 import gleam/option
 import gleam/result
 import neotoma/code
-import neotoma/ir/norep as g
 import neotoma/ir/norep_code as out
+import neotoma/ir/switch_op as g
 import neotoma/syntax
 
 pub fn process_code_blocks(
@@ -28,12 +28,16 @@ fn parse_forms(
   }
 }
 
-fn parse_rule_code(definition: g.Definition) -> Result(out.Definition, syntax.ParseError) {
+fn parse_rule_code(
+  definition: g.Definition,
+) -> Result(out.Definition, syntax.ParseError) {
   use expr <- result.map(parse_expr_code(definition.expr))
   out.Definition(name: definition.name, expr:)
 }
 
-fn parse_expr_code(expr: g.Expression) -> Result(out.Expression, syntax.ParseError) {
+fn parse_expr_code(
+  expr: g.Expression,
+) -> Result(out.Expression, syntax.ParseError) {
   case expr {
     g.Primary(primary:) -> result.map(parse_primary_code(primary), out.Primary)
     g.Sequence(exprs:, code:) -> {
@@ -50,36 +54,35 @@ fn parse_expr_code(expr: g.Expression) -> Result(out.Expression, syntax.ParseErr
   }
 }
 
-fn parse_primary_code(primary: g.Primary) -> Result(out.Primary, syntax.ParseError) {
+fn parse_primary_code(
+  primary: g.Primary,
+) -> Result(out.Primary, syntax.ParseError) {
   case primary {
     g.Atomic(g.Nonterminal(name:)) -> Ok(out.Atomic(out.Nonterminal(name:)))
     g.Atomic(g.Terminal(kind: g.Anything)) ->
       Ok(out.Atomic(out.Terminal(out.Anything)))
     g.Atomic(g.Terminal(kind: g.String(str:))) ->
       Ok(out.Atomic(out.Terminal(out.String(str))))
-    g.Atomic(g.Terminal(kind: g.CharacterClass(chars:))) ->
-      Ok(
-        out.Atomic(
-          out.Terminal(
-            out.CharacterClass(chars: list.map(chars, transform_char_class)),
-          ),
-        ),
-      )
     g.Atomic(g.Epsilon) -> Ok(out.Atomic(out.Epsilon))
     g.Assert(expr) -> result.map(parse_expr_code(expr), out.Assert)
     g.Deny(expr) -> result.map(parse_expr_code(expr), out.Deny)
     g.Optional(expr) -> result.map(parse_expr_code(expr), out.Optional)
     g.Labeled(expr, binding) ->
       result.map(parse_expr_code(expr), out.Labeled(_, binding))
-  }
-}
-
-fn transform_char_class(
-  character_class_entry: g.CharacterClassEntry,
-) -> out.CharacterClassEntry {
-  case character_class_entry {
-    g.SingleCharacter(char:) -> out.SingleCharacter(char:)
-    g.CharacterRange(start:, end:) -> out.CharacterRange(start:, end:)
+    g.Switch(cases) -> {
+      result.map(
+        list.try_map(cases, fn(c) {
+          case c {
+            #(str, option.None) -> Ok(#(str, option.None))
+            #(str, option.Some(code)) -> {
+              use parsed_code <- result.map(parse_inline_code(code))
+              #(str, option.Some(parsed_code))
+            }
+          }
+        }),
+        out.Switch,
+      )
+    }
   }
 }
 

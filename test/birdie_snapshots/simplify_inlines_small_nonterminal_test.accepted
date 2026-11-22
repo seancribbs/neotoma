@@ -23,10 +23,10 @@ Grammar(
       Choice([
         Sequence(
           [
-            Primary(Atomic(Terminal(CharacterClass([
-              SingleCharacter(" "),
-              SingleCharacter("	"),
-            ])))),
+            Primary(Switch([
+              #(" ", None),
+              #("	", None),
+            ])),
             Primary(Atomic(Nonterminal("ws_star"))),
           ],
           None,

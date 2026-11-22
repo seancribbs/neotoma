@@ -2,25 +2,15 @@ import gleam/int
 import gleam/io
 import gleam/list
 import gleam/option
-import gleam/result
 import gleam/string
 import neotoma/code
+import neotoma/compile
 import neotoma/ir/grammar as g
-import neotoma/passes/concrete_erlang
-import neotoma/passes/expand_charclasses
-import neotoma/passes/expand_repetition
-import neotoma/passes/memo_analysis
-import neotoma/passes/process_code_blocks
 import neotoma/passes/prohibit_indirect_lr
-import neotoma/passes/rewrite_simple_lr
-import neotoma/passes/simplify
-
-// import neotoma/passes/expand_charclasses
-import neotoma/passes/generate_abstract
 import neotoma/syntax
 
 pub fn main() -> Nil {
-  let phase1 =
+  let grammar =
     g.Grammar(
       name: "generate_abstract_memoization_test",
       rules: [
@@ -47,42 +37,19 @@ pub fn main() -> Nil {
       ],
       top_level_code: option.None,
     )
-    |> expand_charclasses.expand_charclasses
-    |> expand_repetition.expand_repetition
-    |> rewrite_simple_lr.rewrite_simple_lr
-    |> prohibit_indirect_lr.prohibit_indirect_lr
 
-  let handle_cycles = fn(e) {
-    let prohibit_indirect_lr.CyclesDetected(cycles) = e
-    let cycles = list.map(cycles, string.join(_, " -> ")) |> string.join("\n  ")
-    io.print_error(
-      "Indirect left-recursion detected in grammar:\n  " <> cycles <> "\n",
-    )
-    Nil
-  }
-
-  let _ = {
-    use g1 <- result.try(result.map_error(phase1, handle_cycles))
-    let g = simplify.simplify(g1)
-    let memos = memo_analysis.memo_analysis(g)
-
-    use phase2 <-
-      result.map(
-        result.map_error(
-          process_code_blocks.process_code_blocks(g),
-          handle_parse_errors,
-        ),
-        _,
+  case compile.compile(grammar) {
+    Ok(output) -> io.println(output)
+    Error(compile.CyclesDetected(prohibit_indirect_lr.CyclesDetected(cycles:))) -> {
+      let cycles =
+        list.map(cycles, string.join(_, " -> ")) |> string.join("\n  ")
+      io.print_error(
+        "Indirect left-recursion detected in grammar:\n  " <> cycles <> "\n",
       )
-
-    phase2
-    |> generate_abstract.generate_abstract_module(memos)
-    |> concrete_erlang.lower
-    |> syntax.format
-    |> io.println
+      Nil
+    }
+    Error(compile.CodeError(parse_error)) -> handle_parse_errors(parse_error)
   }
-
-  Nil
 }
 
 fn handle_parse_errors(parse_error: syntax.ParseError) -> Nil {

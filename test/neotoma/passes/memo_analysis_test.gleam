@@ -1,6 +1,6 @@
 import gleam/option
 import gleam/set
-import neotoma/ir/norep as g
+import neotoma/ir/switch_op as g
 import neotoma/passes/memo_analysis
 
 pub fn memo_analysis_chooses_self_recursive_rules_test() {
@@ -47,7 +47,18 @@ pub fn memo_analysis_chooses_self_recursive_rules_test() {
         g.Definition(
           name: "number",
           expr: g.Primary(
-            g.Atomic(g.Terminal(g.CharacterClass([g.CharacterRange("0", "9")]))),
+            g.Switch([
+              #("0", option.None),
+              #("1", option.None),
+              #("2", option.None),
+              #("3", option.None),
+              #("4", option.None),
+              #("5", option.None),
+              #("6", option.None),
+              #("7", option.None),
+              #("8", option.None),
+              #("9", option.None),
+            ])
           ),
         ),
       ],

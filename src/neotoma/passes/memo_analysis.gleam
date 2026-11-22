@@ -5,7 +5,7 @@ import gleam/order
 import gleam/pair
 import gleam/result
 import gleam/set
-import neotoma/ir/norep as g
+import neotoma/ir/switch_op as g
 
 /// A measure of the cost of a particular non-terminal's definition
 pub type Cost {
@@ -78,9 +78,7 @@ fn cost_of(
       }
     g.Primary(g.Atomic(g.Terminal(kind: g.Anything))) -> Discrete(1)
     g.Primary(g.Atomic(g.Terminal(kind: g.String(str: _)))) -> Discrete(1)
-    g.Primary(g.Atomic(g.Terminal(kind: g.CharacterClass(chars: _)))) ->
-      Discrete(1)
-    // TODO: examine cost of character classes
+    g.Primary(primary: g.Switch(cases)) -> Discrete(1 + list.length(cases))
     g.Primary(g.Atomic(g.Epsilon)) -> Discrete(0)
     g.Primary(g.Optional(expression))
     | g.Primary(g.Deny(expression))

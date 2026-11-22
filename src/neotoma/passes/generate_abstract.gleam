@@ -381,7 +381,7 @@ fn generate_primary(
   success: SuccessCont,
   failure: FailCont,
 ) -> List(a.Expr) {
-  let assert [#(input, position, _memo), ..] = input_stack
+  let assert [#(input, position, memo), ..] = input_stack
   case p {
     g.Atomic(a) -> generate_atomic(a, input_stack, success, failure)
     g.Assert(expr) -> {
@@ -422,6 +422,54 @@ fn generate_primary(
         ]
       }
       generate_expression(expr, input_stack, success, failure)
+    }
+    g.Switch(cases) -> {
+      let remainder = fresh_variable("_Remainder", input_stack)
+      let new_position = fresh_variable("_Position", input_stack)
+      let clauses = {
+        use c <- list.map(cases)
+        let #(str, code) = c
+        let success =
+          code
+          |> option.map(fn(parsed_code) {
+            fn(_values, remainder, position, memo) {
+              case parsed_code {
+                code.Parsed(parsed) ->
+                  success(a.ParsedExpr(parsed), remainder, position, memo)
+                code.GeneratedCode(generated) ->
+                  success(generated, remainder, position, memo)
+              }
+            }
+          })
+          |> option.unwrap(success)
+        a.CaseClause(
+          a.BinaryPattern([
+            a.BinaryStringField(str),
+            a.BinaryVariable(name: remainder, types: [a.Bytes]),
+          ]),
+          [
+            a.Match(
+              a.VariablePattern(new_position),
+              a.Apply(a.LocalFunction(advance_fun_name), [
+                a.Binary([a.BinaryStringField(str)]),
+                a.Variable(position),
+              ]),
+            ),
+            ..success(
+              a.Binary([a.BinaryStringField(str)]),
+              remainder,
+              new_position,
+              memo,
+            )
+          ],
+        )
+      }
+      [
+        a.Case(
+          subject: a.Variable(input),
+          clauses: list.append(clauses, [a.CaseClause(a.Ignore, failure(memo))]),
+        ),
+      ]
     }
   }
 }
@@ -559,8 +607,6 @@ fn generate_atomic(
         ]),
       ]
     }
-    g.Terminal(kind: g.CharacterClass(chars: _)) ->
-      panic as "expand_charclasses pass was skipped"
     g.Epsilon -> {
       success(a.ListExpr([]), input.0, input.1, input.2)
     }

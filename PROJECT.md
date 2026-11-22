@@ -5,19 +5,20 @@
 - [X] Positive/negative lookahead
 - [X] Optional
 - [X] Kleene expansion
-- [ ] Character classes
+- [X] Character classes
   - [X] Simple expansion to choice
-  - [ ] Transformation into internal "switch" (see below)
+  - [X] Transformation into internal "switch" (see below)
+  - [ ] Eliminate character class from IR after they are expanded
 - [ ] Left-recursion elimination and/or prohibition
   - [X] Simple left recursion
   - [X] Prohibit indirect left-recursion
   - [ ] [Grow-LR algorithm](https://web.cs.ucla.edu/~todd/research/pepm08.pdf)
 - [ ] Optimizations
-  - [ ] Grammar simplification
-    - [ ] Peephole 
+  - [X] Grammar simplification
+    - [X] Peephole 
       - [X] Flatten redundant sequences and choices (only one participant)
       - [X] Flatten direct nesting of sequences and choices (seq-in-seq or choice-in-choice)
-      - [ ] Left-factor choices between direct terminals with shared prefixes into "Switch" operator
+      - [X] Left-factor choices between direct terminals with shared prefixes into "Switch" operator
     - [X] Eliminate redundant rules generated from Kleene expansion
     - [X] Inline simple, non-recursive non-terminals
   - [X] Memoization analysis and virtual inlining
