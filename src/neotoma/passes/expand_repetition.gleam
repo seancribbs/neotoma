@@ -9,7 +9,7 @@ import gleam/pair
 import gleam/string
 import gleam/string_tree
 import neotoma/code
-import neotoma/ir/grammar as g
+import neotoma/ir/no_classes as g
 import neotoma/ir/mini_erl
 import neotoma/ir/norep
 
@@ -174,16 +174,6 @@ fn translate_atomic(atomic: g.Atomic) -> norep.Atomic {
     g.Nonterminal(name:) -> norep.Nonterminal(name:)
     g.Terminal(kind: g.Anything) -> norep.Terminal(norep.Anything)
     g.Terminal(kind: g.String(str:)) -> norep.Terminal(norep.String(str:))
-    g.Terminal(kind: g.CharacterClass(chars:)) ->
-      chars
-      |> list.map(fn(c) {
-        case c {
-          g.SingleCharacter(char:) -> norep.SingleCharacter(char:)
-          g.CharacterRange(start:, end:) -> norep.CharacterRange(start:, end:)
-        }
-      })
-      |> norep.CharacterClass
-      |> norep.Terminal
   }
 }
 
@@ -232,15 +222,5 @@ fn generate_rule_name_atomic(atom: g.Atomic) -> string_tree.StringTree {
     g.Nonterminal(name:) -> string_tree.from_string(name)
     g.Terminal(kind: g.Anything) -> string_tree.from_string("dot")
     g.Terminal(kind: g.String(str:)) -> string_tree.from_string(str)
-    g.Terminal(kind: g.CharacterClass(chars:)) -> {
-      list.map(chars, fn(c) {
-        case c {
-          g.SingleCharacter(char:) -> string_tree.from_string(char)
-          g.CharacterRange(start:, end:) ->
-            string_tree.from_strings([start, "_to_", end])
-        }
-      })
-      |> string_tree.concat()
-    }
   }
 }

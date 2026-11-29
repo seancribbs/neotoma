@@ -50,9 +50,18 @@ Grammar(
     ),
     Definition(
       "number",
-      Primary(Atomic(Terminal(CharacterClass([
-        CharacterRange("0", "9"),
-      ])))),
+      Choice([
+        Primary(Atomic(Terminal(String("0")))),
+        Primary(Atomic(Terminal(String("1")))),
+        Primary(Atomic(Terminal(String("2")))),
+        Primary(Atomic(Terminal(String("3")))),
+        Primary(Atomic(Terminal(String("4")))),
+        Primary(Atomic(Terminal(String("5")))),
+        Primary(Atomic(Terminal(String("6")))),
+        Primary(Atomic(Terminal(String("7")))),
+        Primary(Atomic(Terminal(String("8")))),
+        Primary(Atomic(Terminal(String("9")))),
+      ]),
     ),
   ],
   None,

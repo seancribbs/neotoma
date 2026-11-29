@@ -1,6 +1,6 @@
 import birdie
 import gleam/option
-import neotoma/ir/grammar as g
+import neotoma/ir/no_classes as g
 import neotoma/passes/expand_repetition
 import pprint
 
@@ -96,39 +96,6 @@ pub fn expand_repetition_choice_star_test() {
       ],
       top_level_code: option.None,
     )
-  input
-  |> expand_repetition.expand_repetition
-  |> pprint.format
-  |> birdie.snap(name)
-}
-
-pub fn expand_repetition_charclass_star_test() {
-  let name = "expand_repetition_charclass_star"
-  let input =
-    g.Grammar(
-      name:,
-      rules: [
-        g.Definition(
-          name: "root",
-          expr: g.Primary(
-            g.ZeroOrMore(
-              g.Primary(
-                g.Atomic(
-                  g.Terminal(
-                    g.CharacterClass([
-                      g.CharacterRange("a", "z"),
-                      g.SingleCharacter("@"),
-                    ]),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-      top_level_code: option.None,
-    )
-
   input
   |> expand_repetition.expand_repetition
   |> pprint.format

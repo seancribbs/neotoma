@@ -41,8 +41,6 @@ fn translate_primary(primary: g.Primary) -> out.Primary {
         g.Nonterminal(name:) -> out.Nonterminal(name)
         g.Terminal(kind: g.Anything) -> out.Terminal(out.Anything)
         g.Terminal(kind: g.String(str:)) -> out.Terminal(out.String(str))
-        g.Terminal(kind: g.CharacterClass(chars: _)) ->
-          panic as "character classes weren't expanded"
         g.Epsilon -> out.Epsilon
       }
       |> out.Atomic

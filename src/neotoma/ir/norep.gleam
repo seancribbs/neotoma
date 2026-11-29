@@ -16,13 +16,6 @@ pub type TerminalKind {
   Anything
   // Literal string
   String(str: String)
-  // character class as in regular expressions, e.g. [A-Z0-9_]
-  CharacterClass(chars: List(CharacterClassEntry))
-}
-
-pub type CharacterClassEntry {
-  SingleCharacter(char: String)
-  CharacterRange(start: String, end: String)
 }
 
 /// Grammar contains all rules of the language

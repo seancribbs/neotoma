@@ -2,7 +2,7 @@ import gleam/int
 import gleam/list
 import gleam/string
 import neotoma/ir/grammar
-
+import neotoma/ir/no_classes as out
 // "trie"
 //
 // "<" / "<=" / "<==" / "<<=" / "<<<"
@@ -18,59 +18,61 @@ import neotoma/ir/grammar
 // case Input of
 //   <<"">>
 
-pub fn expand_charclasses(g: grammar.Grammar) -> grammar.Grammar {
-  grammar.Grammar(..g, rules: list.map(g.rules, expand_charclasses_def))
+pub fn expand_charclasses(g: grammar.Grammar) -> out.Grammar {
+  out.Grammar(name: g.name, rules: list.map(g.rules, expand_charclasses_def), top_level_code: g.top_level_code)
 }
 
 fn expand_charclasses_def(
   definition: grammar.Definition,
-) -> grammar.Definition {
-  grammar.Definition(
-    ..definition,
+) -> out.Definition {
+  out.Definition(
+    name: definition.name,
     expr: expand_charclasses_expr(definition.expr),
   )
 }
 
-fn expand_charclasses_expr(expr: grammar.Expression) -> grammar.Expression {
+fn expand_charclasses_expr(expr: grammar.Expression) -> out.Expression {
   case expr {
     grammar.Primary(prim) -> expand_charclasses_prim(prim)
     grammar.Sequence(exprs, code) ->
-      grammar.Sequence(list.map(exprs, expand_charclasses_expr), code)
+      out.Sequence(list.map(exprs, expand_charclasses_expr), code)
     grammar.Choice(exprs) ->
-      grammar.Choice(list.map(exprs, expand_charclasses_expr))
+      out.Choice(list.map(exprs, expand_charclasses_expr))
   }
 }
 
-fn expand_charclasses_prim(prim: grammar.Primary) -> grammar.Expression {
+fn expand_charclasses_prim(prim: grammar.Primary) -> out.Expression {
   case prim {
     grammar.Atomic(grammar.Terminal(kind: grammar.CharacterClass(entries))) -> {
       entries
       |> list.flat_map(expand_entry)
-      |> grammar.Choice
+      |> out.Choice
     }
     grammar.Assert(expr) ->
-      grammar.Primary(grammar.Assert(expand_charclasses_expr(expr)))
+      out.Primary(out.Assert(expand_charclasses_expr(expr)))
     grammar.Deny(expr) ->
-      grammar.Primary(grammar.Deny(expand_charclasses_expr(expr)))
+      out.Primary(out.Deny(expand_charclasses_expr(expr)))
     grammar.Optional(expr) ->
-      grammar.Primary(grammar.Optional(expand_charclasses_expr(expr)))
+      out.Primary(out.Optional(expand_charclasses_expr(expr)))
     grammar.ZeroOrMore(expr) ->
-      grammar.Primary(grammar.ZeroOrMore(expand_charclasses_expr(expr)))
+      out.Primary(out.ZeroOrMore(expand_charclasses_expr(expr)))
     grammar.OneOrMore(expr) ->
-      grammar.Primary(grammar.OneOrMore(expand_charclasses_expr(expr)))
+      out.Primary(out.OneOrMore(expand_charclasses_expr(expr)))
     grammar.Labeled(expr:, binding:) ->
-      grammar.Primary(grammar.Labeled(expand_charclasses_expr(expr), binding))
-    _ -> grammar.Primary(prim)
+      out.Primary(out.Labeled(expand_charclasses_expr(expr), binding))
+    grammar.Atomic(grammar.Terminal(kind: grammar.Anything)) -> out.Primary(out.Atomic(out.Terminal(kind: out.Anything)))
+    grammar.Atomic(grammar.Terminal(kind: grammar.String(str:))) -> out.Primary(out.Atomic(out.Terminal(kind: out.String(str:))))
+    grammar.Atomic(grammar.Nonterminal(name:)) -> out.Primary(out.Atomic(out.Nonterminal(name:)))
   }
 }
 
 fn expand_entry(
   entry: grammar.CharacterClassEntry,
-) -> List(grammar.Expression) {
+) -> List(out.Expression) {
   case entry {
     grammar.SingleCharacter(char:) -> [
-      grammar.Primary(
-        grammar.Atomic(grammar.Terminal(kind: grammar.String(char))),
+      out.Primary(
+        out.Atomic(out.Terminal(kind: out.String(char))),
       ),
     ]
     grammar.CharacterRange(start:, end:) -> {
@@ -81,10 +83,10 @@ fn expand_entry(
       use acc, cp <- int.range(from: start, to: end + 1, with: [])
       let assert Ok(cp) = string.utf_codepoint(cp)
       [
-        grammar.Primary(
-          grammar.Atomic(
-            grammar.Terminal(
-              kind: grammar.String(string.from_utf_codepoints([cp])),
+        out.Primary(
+          out.Atomic(
+            out.Terminal(
+              kind: out.String(string.from_utf_codepoints([cp])),
             ),
           ),
         ),

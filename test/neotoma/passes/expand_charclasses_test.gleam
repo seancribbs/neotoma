@@ -1,5 +1,6 @@
 import gleam/option
 import neotoma/ir/grammar as g
+import neotoma/ir/no_classes as out
 import neotoma/passes/expand_charclasses
 
 pub fn expand_charclasses_single_chars_test() {
@@ -27,12 +28,12 @@ pub fn expand_charclasses_single_chars_test() {
 
   let g2 = expand_charclasses.expand_charclasses(g1)
   assert g2
-    == g.Grammar("punct", [
-      g.Definition(
+    == out.Grammar("punct", [
+      out.Definition(
         "punct",
-        g.Choice([
-          g.Primary(g.Atomic(g.Terminal(g.String("_")))),
-          g.Primary(g.Atomic(g.Terminal(g.String("-")))),
+        out.Choice([
+          out.Primary(out.Atomic(out.Terminal(out.String("_")))),
+          out.Primary(out.Atomic(out.Terminal(out.String("-")))),
         ]),
       ),
     ], option.None)
@@ -54,12 +55,12 @@ pub fn expand_charclasses_single_range_test() {
 
   let g2 = expand_charclasses.expand_charclasses(g1)
   assert g2
-    == g.Grammar("punct", [
-      g.Definition(
+    == out.Grammar("punct", [
+      out.Definition(
         "punct",
-        g.Choice([
-          g.Primary(g.Atomic(g.Terminal(g.String("b")))),
-          g.Primary(g.Atomic(g.Terminal(g.String("a")))),
+        out.Choice([
+          out.Primary(out.Atomic(out.Terminal(out.String("b")))),
+          out.Primary(out.Atomic(out.Terminal(out.String("a")))),
         ]),
       ),
     ], option.None)
@@ -87,14 +88,14 @@ pub fn expand_charclasses_ranges_and_chars_test() {
 
   let g2 = expand_charclasses.expand_charclasses(g1)
   assert g2
-    == g.Grammar("punct", [
-      g.Definition(
+    == out.Grammar("punct", [
+      out.Definition(
         "punct",
-        g.Choice([
-          g.Primary(g.Atomic(g.Terminal(g.String("b")))),
-          g.Primary(g.Atomic(g.Terminal(g.String("a")))),
-          g.Primary(g.Atomic(g.Terminal(g.String("*")))),
-          g.Primary(g.Atomic(g.Terminal(g.String("+")))),
+        out.Choice([
+          out.Primary(out.Atomic(out.Terminal(out.String("b")))),
+          out.Primary(out.Atomic(out.Terminal(out.String("a")))),
+          out.Primary(out.Atomic(out.Terminal(out.String("*")))),
+          out.Primary(out.Atomic(out.Terminal(out.String("+")))),
         ]),
       ),
     ], option.None)

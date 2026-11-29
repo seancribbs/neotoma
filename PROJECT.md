@@ -8,7 +8,7 @@
 - [X] Character classes
   - [X] Simple expansion to choice
   - [X] Transformation into internal "switch" (see below)
-  - [ ] Eliminate character class from IR after they are expanded
+  - [X] Eliminate character class from IR after they are expanded
 - [ ] Left-recursion elimination and/or prohibition
   - [X] Simple left recursion
   - [X] Prohibit indirect left-recursion
@@ -27,6 +27,8 @@
       `#{ {NT, Offset} => {ok, {Result, Remainder, Position}} | {error, no_match} }`
       `#{ {NT, Offset} => {Result, Position} | {error, no_match} }` (manually advance input by byte-slice the head off)
 - [X] Erlang code generation
+  - [ ] Generate `file` function, use `erl_prim_file` as `confparse.peg` suggests.
+  - [ ] Detect collisions between rule names and built-in functions, adjust the rulenames as needed
 - [ ] Code support
   - [-] Top-level code
     - [ ] Support pre-processor directives (defines, includes, etc)
@@ -38,6 +40,13 @@
 - [ ] Command-line API
   - [ ] Simple positional argument(s) for input file
   - [ ] Accept Erlang compiler options (options as arguments or env variables)
+  - [ ] Bootstrap!!
+    - [ ] Hand-code the grammar as data-structures
+    - [ ] Generate a parser from the data
+    - [ ] Pretty-print the data-structures back into the concrete grammar
+    - [ ] Parse the pretty-printed grammar
+    - [ ] Ensure clean roundtrips
+    - [ ] Use the generated parser as the front-end
 
 # Bugs from WIP code
 
@@ -72,6 +81,11 @@ case Input of
     _ -> {error, no_match}
 end
 ```
+
+Requirements:
+
+1. The body of the case clause contains another case with the same subject
+2. The patterns in the inner-case of the candidate clause are not equivalent with a clause in the outer case
 
 - Dataflow analysis: find which variable bindings in patterns are used in-scope
   and promote them to real variables, replacing unused with simple ignores
