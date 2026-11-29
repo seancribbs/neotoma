@@ -1,0 +1,28 @@
+---
+version: 2.0.2
+title: rename_rules_removes_reserved_names_test
+---
+Grammar(
+  "rename_rules_removes_reserved_names_test",
+  [
+    Definition(
+      "file__",
+      Sequence(
+        [
+          Primary(Atomic(Terminal(String("(")))),
+          Primary(Atomic(Nonterminal("string__"))),
+          Primary(Atomic(Terminal(String(")")))),
+        ],
+        None,
+      ),
+    ),
+    Definition(
+      "string__",
+      Choice([
+        Primary(Atomic(Terminal(String(".")))),
+        Primary(Atomic(Nonterminal("file__"))),
+      ]),
+    ),
+  ],
+  None,
+)

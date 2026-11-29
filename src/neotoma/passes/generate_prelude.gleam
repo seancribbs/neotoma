@@ -1,11 +1,14 @@
-import neotoma/passes/generate_abstract
-import neotoma/code
-import gleam/option
 import gleam/list
+import gleam/option
+import neotoma/code
 import neotoma/ir/mini_erl as a
 import neotoma/ir/norep_code as g
+import neotoma/reserved
 
-pub fn generate_prelude(rules: List(a.Form), grammar: g.Grammar) -> List(a.Form){
+pub fn generate_prelude(
+  rules: List(a.Form),
+  grammar: g.Grammar,
+) -> List(a.Form) {
   let module_attrs = [a.Module(grammar.name), a.Export([#("string", 1)])]
   let user_code = case grammar.top_level_code {
     option.Some(code.TopLevelCode(syntax_trees)) -> [a.ParsedForm(syntax_trees)]
@@ -92,7 +95,7 @@ pub fn generate_string_entrypoint(grammar: g.Grammar) -> a.Form {
 //     end.
 fn generate_advance_position() -> a.Form {
   a.Function(
-    generate_abstract.advance_fun_name,
+    reserved.advance_fun_name,
     a.FunctionClause([a.VariablePattern("Bin"), a.VariablePattern("Position")], [
       a.Match(
         a.MapPattern([
@@ -110,7 +113,7 @@ fn generate_advance_position() -> a.Form {
             a.BinaryVariable("Rest", [a.Bytes]),
           ]),
           [
-            a.Apply(a.LocalFunction(generate_abstract.advance_fun_name), [
+            a.Apply(a.LocalFunction(reserved.advance_fun_name), [
               a.Variable("Rest"),
               a.MapConstructor([
                 #(
@@ -132,7 +135,7 @@ fn generate_advance_position() -> a.Form {
             a.BinaryVariable("Rest", [a.Bytes]),
           ]),
           [
-            a.Apply(a.LocalFunction(generate_abstract.advance_fun_name), [
+            a.Apply(a.LocalFunction(reserved.advance_fun_name), [
               a.Variable("Rest"),
               a.MapConstructor([
                 #(
@@ -163,7 +166,7 @@ fn generate_advance_position() -> a.Form {
                 ]),
               ]),
             ),
-            a.Apply(a.LocalFunction(generate_abstract.advance_fun_name), [
+            a.Apply(a.LocalFunction(reserved.advance_fun_name), [
               a.Variable("Rest"),
               a.MapUpdate(a.Variable("Position"), [
                 #(

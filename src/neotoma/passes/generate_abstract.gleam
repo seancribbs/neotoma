@@ -3,6 +3,7 @@ import gleam/list
 import gleam/option
 import gleam/set
 import neotoma/code
+import neotoma/reserved.{advance_fun_name}
 import neotoma/ir/mini_erl as a
 import neotoma/ir/norep_code as g
 
@@ -11,8 +12,6 @@ pub type SuccessCont =
 
 pub type FailCont =
   fn(String) -> List(a.Expr)
-
-pub const advance_fun_name = "advance_position___"
 
 pub fn generate_abstract_rule_functions(
   grammar: g.Grammar,

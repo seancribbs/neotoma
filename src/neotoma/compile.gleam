@@ -1,3 +1,4 @@
+import neotoma/passes/rename_rules
 import neotoma/passes/generate_prelude
 import neotoma/passes/flatten_cases
 import gleam/result
@@ -21,6 +22,7 @@ pub type CompileError {
 pub fn compile(grammar: g.Grammar) -> Result(String, CompileError) {
   let phase1 =
     grammar
+    |> rename_rules.rename_rules()
     |> expand_charclasses.expand_charclasses
     |> expand_repetition.expand_repetition
     |> rewrite_simple_lr.rewrite_simple_lr

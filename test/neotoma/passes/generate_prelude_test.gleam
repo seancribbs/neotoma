@@ -1,3 +1,4 @@
+import neotoma/passes/rename_rules
 import birdie
 import gleam/option
 import neotoma/ir/grammar as g
@@ -54,6 +55,7 @@ pub fn generate_prelude_adds_toplevel_forms_test() {
 fn prepasses(grammar: g.Grammar) -> #(List(a.Form), norep_code.Grammar) {
   let assert Ok(g1) =
     grammar
+    |> rename_rules.rename_rules
     |> expand_charclasses.expand_charclasses
     |> expand_repetition.expand_repetition
     |> rewrite_simple_lr.rewrite_simple_lr
