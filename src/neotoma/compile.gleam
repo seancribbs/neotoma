@@ -1,3 +1,4 @@
+import neotoma/passes/flatten_cases
 import gleam/result
 import neotoma/ir/grammar as g
 import neotoma/passes/concrete_erlang
@@ -36,6 +37,7 @@ pub fn compile(grammar: g.Grammar) -> Result(String, CompileError) {
 
   phase2
   |> generate_abstract.generate_abstract_module(memos)
+  |> flatten_cases.flatten_cases()
   |> concrete_erlang.lower
   |> syntax.format
 }
