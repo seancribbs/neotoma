@@ -27,8 +27,8 @@
       `#{ {NT, Offset} => {ok, {Result, Remainder, Position}} | {error, no_match} }`
       `#{ {NT, Offset} => {Result, Position} | {error, no_match} }` (manually advance input by byte-slice the head off)
 - [X] Erlang code generation
-  - [ ] Generate `file` function, use `erl_prim_file` as `confparse.peg` suggests.
   - [ ] Detect collisions between rule names and built-in functions, adjust the rulenames as needed
+  - [ ] Generate `file` function, use `erl_prim_file` as `confparse.peg` suggests.
 - [ ] Code support
   - [-] Top-level code
     - [ ] Support pre-processor directives (defines, includes, etc)

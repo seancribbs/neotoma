@@ -63,5 +63,5 @@ fn prepasses(grammar: g.Grammar) -> List(a.Form) {
   let assert Ok(phase2) = process_code_blocks.process_code_blocks(g)
 
   phase2
-  |> generate_abstract.generate_abstract_module(memos)
+  |> generate_abstract.generate_abstract_rule_functions(memos)
 }

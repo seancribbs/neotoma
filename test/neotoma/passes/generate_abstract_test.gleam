@@ -188,7 +188,7 @@ pub fn generate_abstract_nonterminal_test() {
       ],
       top_level_code: option.None,
     )
-  gen.generate_abstract_module(g, set.new())
+  gen.generate_abstract_rule_functions(g, set.new())
   |> pprint.format
   |> birdie.snap(title: "generate abstract nonterminal")
 }
@@ -290,7 +290,7 @@ pub fn generate_abstract_memoization_test() {
       ],
       top_level_code: option.None,
     )
-  gen.generate_abstract_module(g, set.from_list(["inner_plus"]))
+  gen.generate_abstract_rule_functions(g, set.from_list(["inner_plus"]))
   |> pprint.format
   |> birdie.snap(title: "generate abstract memoization")
 }
@@ -318,7 +318,7 @@ pub fn generate_abstract_switch_test() {
       ],
       top_level_code: option.None,
     )
-  gen.generate_abstract_module(g, set.from_list([]))
+  gen.generate_abstract_rule_functions(g, set.from_list([]))
   |> pprint.format
   |> birdie.snap(title: "generate_abstract_switch_test")
 }
