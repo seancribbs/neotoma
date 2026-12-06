@@ -135,7 +135,11 @@ pub fn map_field_match(key: SyntaxTree, value: SyntaxTree) -> SyntaxTree
 pub fn match_expr(pattern: SyntaxTree, body: SyntaxTree) -> SyntaxTree
 
 @external(erlang, "erl_syntax", "infix_expr")
-pub fn infix_expr(left: SyntaxTree, op: SyntaxTree, right: SyntaxTree) -> SyntaxTree
+pub fn infix_expr(
+  left: SyntaxTree,
+  op: SyntaxTree,
+  right: SyntaxTree,
+) -> SyntaxTree
 
 @external(erlang, "neotoma_ffi", "plus")
 pub fn plus_operator() -> SyntaxTree

@@ -1,5 +1,5 @@
-import neotoma/syntax
 import neotoma/ir/mini_erl
+import neotoma/syntax
 
 /// Represents a piece of code attached to the syntax tree
 pub type Code {

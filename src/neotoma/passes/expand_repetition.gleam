@@ -9,8 +9,8 @@ import gleam/pair
 import gleam/string
 import gleam/string_tree
 import neotoma/code
-import neotoma/ir/no_classes as g
 import neotoma/ir/mini_erl
+import neotoma/ir/no_classes as g
 import neotoma/ir/norep
 
 pub fn expand_repetition(input: g.Grammar) -> norep.Grammar {
@@ -212,8 +212,7 @@ fn generate_rule_name_primary(prim: g.Primary) -> string_tree.StringTree {
       generate_rule_name_expr(expr) |> string_tree.append("_star")
     g.OneOrMore(expr) ->
       generate_rule_name_expr(expr) |> string_tree.append("_plus")
-    g.Labeled(expr, _label) ->
-      generate_rule_name_expr(expr)
+    g.Labeled(expr, _label) -> generate_rule_name_expr(expr)
   }
 }
 

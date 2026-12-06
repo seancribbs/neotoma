@@ -1,15 +1,15 @@
-import neotoma/passes/rename_rules
-import neotoma/passes/generate_prelude
-import neotoma/passes/flatten_cases
 import gleam/result
 import neotoma/ir/grammar as g
 import neotoma/passes/concrete_erlang
 import neotoma/passes/expand_charclasses
 import neotoma/passes/expand_repetition
+import neotoma/passes/flatten_cases
 import neotoma/passes/generate_abstract
+import neotoma/passes/generate_prelude
 import neotoma/passes/memo_analysis
 import neotoma/passes/process_code_blocks
 import neotoma/passes/prohibit_indirect_lr
+import neotoma/passes/rename_rules
 import neotoma/passes/rewrite_simple_lr
 import neotoma/passes/simplify
 import neotoma/syntax

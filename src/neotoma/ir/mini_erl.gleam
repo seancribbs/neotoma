@@ -1,6 +1,6 @@
-import neotoma/syntax
-
 //// IR for limited abstract syntax for Erlang code-generation.
+
+import neotoma/syntax
 
 /// Language constructs that we don't use in the code-generation
 /// are explicitly omitted.

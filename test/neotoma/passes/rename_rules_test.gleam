@@ -1,8 +1,8 @@
-import pprint
 import birdie
 import gleam/option
 import neotoma/ir/grammar as g
 import neotoma/passes/rename_rules
+import pprint
 
 pub fn rename_rules_removes_reserved_names_test() {
   let title = "rename_rules_removes_reserved_names_test"

@@ -3,9 +3,9 @@ import gleam/list
 import gleam/option
 import gleam/set
 import neotoma/code
-import neotoma/reserved.{advance_fun_name}
 import neotoma/ir/mini_erl as a
 import neotoma/ir/norep_code as g
+import neotoma/reserved.{advance_fun_name}
 
 pub type SuccessCont =
   fn(a.Expr, String, String, String) -> List(a.Expr)

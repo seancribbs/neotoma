@@ -29,6 +29,14 @@
 - [X] Erlang code generation
   - [X] Detect collisions between rule names and built-in functions, adjust the rulenames as needed
   - [ ] Generate `file` function, use `erl_prim_file` as `confparse.peg` suggests.
+  
+        % -spec file(file:name()) -> any().
+        % file(Filename) ->
+        %     AbsFilename = filename:absname(Filename),
+        %     case erl_prim_loader:get_file(AbsFilename) of
+        %         {ok, Bin, _} -> parse(Bin);
+        %         error -> {error, undefined}
+        %     end.
 - [ ] Code support
   - [-] Top-level code
     - [ ] Support pre-processor directives (defines, includes, etc)

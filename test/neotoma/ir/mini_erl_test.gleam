@@ -1,7 +1,7 @@
 import birdie
-import neotoma/syntax
-import neotoma/passes/concrete_erlang
 import neotoma/ir/mini_erl as a
+import neotoma/passes/concrete_erlang
+import neotoma/syntax
 
 pub fn abstract_form_example_test() {
   let success_branch =

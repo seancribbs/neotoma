@@ -12,36 +12,37 @@ import pprint
 
 pub fn process_code_blocks_parses_top_level_code_test() {
   let title = "process_code_blocks_parses_top_level_code_test"
-  let assert Ok(out) = g.Grammar(
-    name: title,
-    rules: [
-      g.Definition(
-        name: "start",
-        expr: g.Sequence(
-          [
-            g.Primary(g.Labeled(
-              g.Primary(
-                g.OneOrMore(g.Primary(g.Atomic(g.Terminal(g.Anything)))),
-              ),
-              "String",
-            )),
-          ],
-          option.Some(code.Unparsed("unescape(String)")),
+  let assert Ok(out) =
+    g.Grammar(
+      name: title,
+      rules: [
+        g.Definition(
+          name: "start",
+          expr: g.Sequence(
+            [
+              g.Primary(g.Labeled(
+                g.Primary(
+                  g.OneOrMore(g.Primary(g.Atomic(g.Terminal(g.Anything)))),
+                ),
+                "String",
+              )),
+            ],
+            option.Some(code.Unparsed("unescape(String)")),
+          ),
         ),
-      ),
-    ],
-    top_level_code: option.Some(
-      "
+      ],
+      top_level_code: option.Some(
+        "
 
 
       unescape(Input) -> string:replace(unicode:characters_to_binary(Input), <<\"..\">>, <<\".\">>, all).
 
 
       ",
-    ),
-  )
-  |> pre_passes
-  |> process_code_blocks.process_code_blocks
+      ),
+    )
+    |> pre_passes
+    |> process_code_blocks.process_code_blocks
 
   out
   |> pprint.format
@@ -50,34 +51,35 @@ pub fn process_code_blocks_parses_top_level_code_test() {
 
 pub fn process_code_blocks_parses_inline_code_test() {
   let title = "process_code_blocks_parses_inline_code_test"
-  let assert Ok(out) = g.Grammar(
-    name: title,
-    rules: [
-      g.Definition(
-        name: "start",
-        expr: g.Sequence(
-          [
-            g.Primary(g.Atomic(g.Terminal(g.String("(")))),
-            g.Primary(g.Labeled(
-              g.Primary(
-                g.OneOrMore(g.Primary(g.Atomic(g.Nonterminal("inner")))),
-              ),
-              "Inner",
-            )),
-            g.Primary(g.Atomic(g.Terminal(g.String(")")))),
-          ],
-          option.Some(code.Unparsed("Inner")),
+  let assert Ok(out) =
+    g.Grammar(
+      name: title,
+      rules: [
+        g.Definition(
+          name: "start",
+          expr: g.Sequence(
+            [
+              g.Primary(g.Atomic(g.Terminal(g.String("(")))),
+              g.Primary(g.Labeled(
+                g.Primary(
+                  g.OneOrMore(g.Primary(g.Atomic(g.Nonterminal("inner")))),
+                ),
+                "Inner",
+              )),
+              g.Primary(g.Atomic(g.Terminal(g.String(")")))),
+            ],
+            option.Some(code.Unparsed("Inner")),
+          ),
         ),
-      ),
-      g.Definition(
-        name: "inner",
-        expr: g.Primary(g.Atomic(g.Terminal(g.Anything))),
-      ),
-    ],
-    top_level_code: option.None,
-  )
-  |> pre_passes
-  |> process_code_blocks.process_code_blocks()
+        g.Definition(
+          name: "inner",
+          expr: g.Primary(g.Atomic(g.Terminal(g.Anything))),
+        ),
+      ],
+      top_level_code: option.None,
+    )
+    |> pre_passes
+    |> process_code_blocks.process_code_blocks()
 
   out
   |> pprint.format

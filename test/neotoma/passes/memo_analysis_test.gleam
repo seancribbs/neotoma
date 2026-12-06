@@ -58,7 +58,7 @@ pub fn memo_analysis_chooses_self_recursive_rules_test() {
               #("7", option.None),
               #("8", option.None),
               #("9", option.None),
-            ])
+            ]),
           ),
         ),
       ],

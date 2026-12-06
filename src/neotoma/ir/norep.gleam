@@ -65,7 +65,8 @@ pub type Atomic {
 pub fn size(expr: Expression) -> Int {
   case expr {
     Primary(prim) -> size_of_primary(prim)
-    Sequence(items, _) -> list.fold(items, 1, fn(acc, item) { acc + size(item) })
+    Sequence(items, _) ->
+      list.fold(items, 1, fn(acc, item) { acc + size(item) })
     Choice(alts) -> list.fold(alts, 1, fn(acc, item) { acc + size(item) })
   }
 }
