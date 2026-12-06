@@ -40,7 +40,8 @@
 - [ ] Code support
   - [-] Top-level code
     - [ ] Support pre-processor directives (defines, includes, etc)
-  - [X] User-defined sub-expression bindings ("labels->variables")
+  - [-] User-defined sub-expression bindings ("labels->variables")\
+    - [ ] Check that user-supplied variables/labels don't start with `_`
   - [X] User-defined result-evaluation ("code blocks")
   - [X] Code generation for included transformations
     - [X] Kleene expansion (cons operations)
@@ -60,7 +61,7 @@
 
 - [X] From episode 7: Recursion elimination does not call the tail in the tail
   rule, meaning we only "recurse" at most once.
-- [ ] Code generation for deep case expressions (many choices) results in non-unique variable names and warnings like `Warning: variable '_Remainder2' is already bound. If you mean to ignore this value, use '_' or a different underscore-prefixed name`
+- [X] Code generation for deep case expressions (many choices) results in non-unique variable names and warnings like `Warning: variable '_Remainder2' is already bound. If you mean to ignore this value, use '_' or a different underscore-prefixed name`
 
 # Future optimizations/transformations
 

@@ -9,13 +9,13 @@ test_name: generate_abstract_switch_test
     "top",
     FunctionClause(
       [
-        VariablePattern("Input"),
-        VariablePattern("Position"),
-        VariablePattern("Memo"),
+        VariablePattern("_Input"),
+        VariablePattern("_Position"),
+        VariablePattern("_Memo"),
       ],
       [
         Case(
-          Variable("Input"),
+          Variable("_Input"),
           [
             CaseClause(
               BinaryPattern([
@@ -34,7 +34,7 @@ test_name: generate_abstract_switch_test
                       Binary([
                         BinaryStringField("new"),
                       ]),
-                      Variable("Position"),
+                      Variable("_Position"),
                     ],
                   ),
                 ),
@@ -46,7 +46,7 @@ test_name: generate_abstract_switch_test
                     ]),
                     Variable("_Remainder2"),
                     Variable("_Position2"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],
@@ -68,7 +68,7 @@ test_name: generate_abstract_switch_test
                       Binary([
                         BinaryStringField("neoverse"),
                       ]),
-                      Variable("Position"),
+                      Variable("_Position"),
                     ],
                   ),
                 ),
@@ -80,7 +80,7 @@ test_name: generate_abstract_switch_test
                     ]),
                     Variable("_Remainder2"),
                     Variable("_Position2"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],
@@ -102,7 +102,7 @@ test_name: generate_abstract_switch_test
                       Binary([
                         BinaryStringField("neov"),
                       ]),
-                      Variable("Position"),
+                      Variable("_Position"),
                     ],
                   ),
                 ),
@@ -114,7 +114,7 @@ test_name: generate_abstract_switch_test
                     ]),
                     Variable("_Remainder2"),
                     Variable("_Position2"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],
@@ -136,7 +136,7 @@ test_name: generate_abstract_switch_test
                       Binary([
                         BinaryStringField("neotoma"),
                       ]),
-                      Variable("Position"),
+                      Variable("_Position"),
                     ],
                   ),
                 ),
@@ -148,7 +148,7 @@ test_name: generate_abstract_switch_test
                     ]),
                     Variable("_Remainder2"),
                     Variable("_Position2"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],
@@ -170,7 +170,7 @@ test_name: generate_abstract_switch_test
                       Binary([
                         BinaryStringField("neon-lights"),
                       ]),
-                      Variable("Position"),
+                      Variable("_Position"),
                     ],
                   ),
                 ),
@@ -182,7 +182,7 @@ test_name: generate_abstract_switch_test
                     ]),
                     Variable("_Remainder2"),
                     Variable("_Position2"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],
@@ -204,7 +204,7 @@ test_name: generate_abstract_switch_test
                       Binary([
                         BinaryStringField("neon"),
                       ]),
-                      Variable("Position"),
+                      Variable("_Position"),
                     ],
                   ),
                 ),
@@ -216,7 +216,7 @@ test_name: generate_abstract_switch_test
                     ]),
                     Variable("_Remainder2"),
                     Variable("_Position2"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],
@@ -238,7 +238,7 @@ test_name: generate_abstract_switch_test
                       Binary([
                         BinaryStringField("neo"),
                       ]),
-                      Variable("Position"),
+                      Variable("_Position"),
                     ],
                   ),
                 ),
@@ -250,7 +250,7 @@ test_name: generate_abstract_switch_test
                     ]),
                     Variable("_Remainder2"),
                     Variable("_Position2"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],
@@ -272,7 +272,7 @@ test_name: generate_abstract_switch_test
                       Binary([
                         BinaryStringField("nee"),
                       ]),
-                      Variable("Position"),
+                      Variable("_Position"),
                     ],
                   ),
                 ),
@@ -284,7 +284,7 @@ test_name: generate_abstract_switch_test
                     ]),
                     Variable("_Remainder2"),
                     Variable("_Position2"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],
@@ -296,7 +296,7 @@ test_name: generate_abstract_switch_test
                   Atom("error"),
                   Tuple([
                     Atom("no_match"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],

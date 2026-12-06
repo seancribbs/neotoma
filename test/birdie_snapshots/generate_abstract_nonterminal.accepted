@@ -9,13 +9,13 @@ test_name: generate_abstract_nonterminal_test
     "start",
     FunctionClause(
       [
-        VariablePattern("Input"),
-        VariablePattern("Position"),
-        VariablePattern("Memo"),
+        VariablePattern("_Input"),
+        VariablePattern("_Position"),
+        VariablePattern("_Memo"),
       ],
       [
         Case(
-          Variable("Input"),
+          Variable("_Input"),
           [
             CaseClause(
               BinaryPattern([
@@ -34,7 +34,7 @@ test_name: generate_abstract_nonterminal_test
                       Binary([
                         BinaryStringField("("),
                       ]),
-                      Variable("Position"),
+                      Variable("_Position"),
                     ],
                   ),
                 ),
@@ -44,7 +44,7 @@ test_name: generate_abstract_nonterminal_test
                     [
                       Variable("_Remainder2"),
                       Variable("_Position2"),
-                      Variable("Memo"),
+                      Variable("_Memo"),
                     ],
                   ),
                   [
@@ -149,7 +149,7 @@ test_name: generate_abstract_nonterminal_test
                   Atom("error"),
                   Tuple([
                     Atom("no_match"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],
@@ -163,13 +163,13 @@ test_name: generate_abstract_nonterminal_test
     "inner",
     FunctionClause(
       [
-        VariablePattern("Input"),
-        VariablePattern("Position"),
-        VariablePattern("Memo"),
+        VariablePattern("_Input"),
+        VariablePattern("_Position"),
+        VariablePattern("_Memo"),
       ],
       [
         Case(
-          Variable("Input"),
+          Variable("_Input"),
           [
             CaseClause(
               BinaryPattern([
@@ -194,7 +194,7 @@ test_name: generate_abstract_nonterminal_test
                           [Utf8],
                         ),
                       ]),
-                      Variable("Position"),
+                      Variable("_Position"),
                     ],
                   ),
                 ),
@@ -209,7 +209,7 @@ test_name: generate_abstract_nonterminal_test
                     ]),
                     Variable("_Remainder2"),
                     Variable("_Position2"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],
@@ -221,7 +221,7 @@ test_name: generate_abstract_nonterminal_test
                   Atom("error"),
                   Tuple([
                     Atom("no_match"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],

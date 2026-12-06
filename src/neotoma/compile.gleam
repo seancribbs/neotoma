@@ -1,3 +1,4 @@
+import neotoma/passes/uniquify
 import gleam/result
 import neotoma/ir/grammar as g
 import neotoma/passes/concrete_erlang
@@ -41,6 +42,7 @@ pub fn compile(grammar: g.Grammar) -> Result(String, CompileError) {
   phase2
   |> generate_abstract.generate_abstract_rule_functions(memos)
   |> flatten_cases.flatten_cases()
+  |> uniquify.uniquify()
   |> generate_prelude.generate_prelude(phase2)
   |> concrete_erlang.lower
   |> syntax.format

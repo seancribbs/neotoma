@@ -16,27 +16,27 @@ Grammar(
           [
             Primary(Labeled(
               Primary(Atomic(Terminal(String("neotoma")))),
-              "Head",
+              "_Head",
             )),
             Primary(Labeled(
               Primary(Atomic(Nonterminal("neotoma_plus"))),
-              "Tail",
+              "_Tail",
             )),
           ],
           Some(Generated(Cons(
-            Variable("Head"),
-            Variable("Tail"),
+            Variable("_Head"),
+            Variable("_Tail"),
           ))),
         ),
         Sequence(
           [
             Primary(Labeled(
               Primary(Atomic(Terminal(String("neotoma")))),
-              "Item",
+              "_Item",
             )),
           ],
           Some(Generated(ListExpr([
-            Variable("Item"),
+            Variable("_Item"),
           ]))),
         ),
       ]),

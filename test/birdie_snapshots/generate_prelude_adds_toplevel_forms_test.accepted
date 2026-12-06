@@ -256,13 +256,13 @@ title: generate_prelude_adds_toplevel_forms_test
     "a",
     FunctionClause(
       [
-        VariablePattern("Input"),
-        VariablePattern("Position"),
-        VariablePattern("Memo"),
+        VariablePattern("_Input"),
+        VariablePattern("_Position"),
+        VariablePattern("_Memo"),
       ],
       [
         Case(
-          Variable("Input"),
+          Variable("_Input"),
           [
             CaseClause(
               BinaryPattern([
@@ -281,7 +281,7 @@ title: generate_prelude_adds_toplevel_forms_test
                       Binary([
                         BinaryStringField("todo"),
                       ]),
-                      Variable("Position"),
+                      Variable("_Position"),
                     ],
                   ),
                 ),
@@ -293,7 +293,7 @@ title: generate_prelude_adds_toplevel_forms_test
                     ]),
                     Variable("_Remainder2"),
                     Variable("_Position2"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],
@@ -315,7 +315,7 @@ title: generate_prelude_adds_toplevel_forms_test
                       Binary([
                         BinaryStringField("do_this"),
                       ]),
-                      Variable("Position"),
+                      Variable("_Position"),
                     ],
                   ),
                 ),
@@ -356,7 +356,7 @@ title: generate_prelude_adds_toplevel_forms_test
                             ]),
                             Variable("_Remainder4"),
                             Variable("_Position4"),
-                            Variable("Memo"),
+                            Variable("_Memo"),
                           ]),
                         ]),
                       ],
@@ -365,7 +365,7 @@ title: generate_prelude_adds_toplevel_forms_test
                       Ignore,
                       [
                         Case(
-                          Variable("Input"),
+                          Variable("_Input"),
                           [
                             CaseClause(
                               BinaryPattern([
@@ -386,7 +386,7 @@ title: generate_prelude_adds_toplevel_forms_test
                                       Binary([
                                         BinaryStringField("done"),
                                       ]),
-                                      Variable("Position"),
+                                      Variable("_Position"),
                                     ],
                                   ),
                                 ),
@@ -398,7 +398,7 @@ title: generate_prelude_adds_toplevel_forms_test
                                     ]),
                                     Variable("_Remainder4"),
                                     Variable("_Position4"),
-                                    Variable("Memo"),
+                                    Variable("_Memo"),
                                   ]),
                                 ]),
                               ],
@@ -410,7 +410,7 @@ title: generate_prelude_adds_toplevel_forms_test
                                   Atom("error"),
                                   Tuple([
                                     Atom("no_match"),
-                                    Variable("Memo"),
+                                    Variable("_Memo"),
                                   ]),
                                 ]),
                               ],
@@ -440,7 +440,7 @@ title: generate_prelude_adds_toplevel_forms_test
                       Binary([
                         BinaryStringField("done"),
                       ]),
-                      Variable("Position"),
+                      Variable("_Position"),
                     ],
                   ),
                 ),
@@ -452,7 +452,7 @@ title: generate_prelude_adds_toplevel_forms_test
                     ]),
                     Variable("_Remainder4"),
                     Variable("_Position4"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],
@@ -464,7 +464,7 @@ title: generate_prelude_adds_toplevel_forms_test
                   Atom("error"),
                   Tuple([
                     Atom("no_match"),
-                    Variable("Memo"),
+                    Variable("_Memo"),
                   ]),
                 ]),
               ],

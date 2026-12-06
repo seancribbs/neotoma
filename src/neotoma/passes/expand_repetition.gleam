@@ -106,16 +106,16 @@ fn expand_repetition_primary(
           expr: norep.Choice([
             norep.Sequence(
               [
-                norep.Primary(norep.Labeled(expr, "Head")),
+                norep.Primary(norep.Labeled(expr, "_Head")),
                 norep.Primary(norep.Labeled(
                   norep.Primary(norep.Atomic(norep.Nonterminal(name))),
-                  "Tail",
+                  "_Tail",
                 )),
               ],
               option.Some(
                 code.Generated(mini_erl.Cons(
-                  mini_erl.Variable("Head"),
-                  mini_erl.Variable("Tail"),
+                  mini_erl.Variable("_Head"),
+                  mini_erl.Variable("_Tail"),
                 )),
               ),
             ),
@@ -138,23 +138,23 @@ fn expand_repetition_primary(
           expr: norep.Choice([
             norep.Sequence(
               [
-                norep.Primary(norep.Labeled(expr, "Head")),
+                norep.Primary(norep.Labeled(expr, "_Head")),
                 norep.Primary(norep.Labeled(
                   norep.Primary(norep.Atomic(norep.Nonterminal(name))),
-                  "Tail",
+                  "_Tail",
                 )),
               ],
               option.Some(
                 code.Generated(mini_erl.Cons(
-                  mini_erl.Variable("Head"),
-                  mini_erl.Variable("Tail"),
+                  mini_erl.Variable("_Head"),
+                  mini_erl.Variable("_Tail"),
                 )),
               ),
             ),
             norep.Sequence(
-              [norep.Primary(norep.Labeled(expr, "Item"))],
+              [norep.Primary(norep.Labeled(expr, "_Item"))],
               option.Some(
-                code.Generated(mini_erl.ListExpr([mini_erl.Variable("Item")])),
+                code.Generated(mini_erl.ListExpr([mini_erl.Variable("_Item")])),
               ),
             ),
           ]),

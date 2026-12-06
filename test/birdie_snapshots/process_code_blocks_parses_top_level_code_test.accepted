@@ -35,27 +35,27 @@ Grammar(
           [
             Primary(Labeled(
               Primary(Atomic(Terminal(Anything))),
-              "Head",
+              "_Head",
             )),
             Primary(Labeled(
               Primary(Atomic(Nonterminal("dot_plus"))),
-              "Tail",
+              "_Tail",
             )),
           ],
           Some(GeneratedCode(Cons(
-            Variable("Head"),
-            Variable("Tail"),
+            Variable("_Head"),
+            Variable("_Tail"),
           ))),
         ),
         Sequence(
           [
             Primary(Labeled(
               Primary(Atomic(Terminal(Anything))),
-              "Item",
+              "_Item",
             )),
           ],
           Some(GeneratedCode(ListExpr([
-            Variable("Item"),
+            Variable("_Item"),
           ]))),
         ),
       ]),

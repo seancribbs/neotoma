@@ -16,16 +16,16 @@ Grammar(
           [
             Primary(Labeled(
               Primary(Atomic(Terminal(String("neotoma")))),
-              "Head",
+              "_Head",
             )),
             Primary(Labeled(
               Primary(Atomic(Nonterminal("neotoma_star"))),
-              "Tail",
+              "_Tail",
             )),
           ],
           Some(Generated(Cons(
-            Variable("Head"),
-            Variable("Tail"),
+            Variable("_Head"),
+            Variable("_Tail"),
           ))),
         ),
         Sequence(

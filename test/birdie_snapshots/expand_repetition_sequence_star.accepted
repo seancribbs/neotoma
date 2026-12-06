@@ -22,16 +22,16 @@ Grammar(
                 ],
                 None,
               ),
-              "Head",
+              "_Head",
             )),
             Primary(Labeled(
               Primary(Atomic(Nonterminal("seq_a_dot_star"))),
-              "Tail",
+              "_Tail",
             )),
           ],
           Some(Generated(Cons(
-            Variable("Head"),
-            Variable("Tail"),
+            Variable("_Head"),
+            Variable("_Tail"),
           ))),
         ),
         Sequence(
