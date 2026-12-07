@@ -1,4 +1,3 @@
-import neotoma/passes/uniquify
 import gleam/result
 import neotoma/ir/grammar as g
 import neotoma/passes/concrete_erlang
@@ -13,6 +12,7 @@ import neotoma/passes/prohibit_indirect_lr
 import neotoma/passes/rename_rules
 import neotoma/passes/rewrite_simple_lr
 import neotoma/passes/simplify
+import neotoma/passes/uniquify
 import neotoma/syntax
 
 pub type CompileError {

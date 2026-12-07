@@ -37,7 +37,9 @@ pub fn generate_rule(
 
       [
         a.Match(
-          a.MapPattern([#(a.AtomPattern("offset"), a.VariablePattern("_Offset"))]),
+          a.MapPattern([
+            #(a.AtomPattern("offset"), a.VariablePattern("_Offset")),
+          ]),
           a.Variable("_Position"),
         ),
         a.Case(a.Variable("_Memo"), [
