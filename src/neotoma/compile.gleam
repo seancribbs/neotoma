@@ -1,4 +1,3 @@
-import neotoma/passes/prune_unused_vars
 import gleam/result
 import neotoma/ir/grammar as g
 import neotoma/passes/concrete_erlang
@@ -10,6 +9,7 @@ import neotoma/passes/generate_prelude
 import neotoma/passes/memo_analysis
 import neotoma/passes/process_code_blocks
 import neotoma/passes/prohibit_indirect_lr
+import neotoma/passes/prune_unused_vars
 import neotoma/passes/rename_rules
 import neotoma/passes/rewrite_simple_lr
 import neotoma/passes/simplify
