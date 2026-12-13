@@ -9,9 +9,9 @@ test_name: generate_abstract_deny_lookahead_test
     Apply(
       LocalFunction("crlf"),
       [
-        Variable("Input"),
-        Variable("Position"),
-        Variable("Memo"),
+        Variable("Input", Generated),
+        Variable("Position", Generated),
+        Variable("Memo", Generated),
       ],
     ),
     [
@@ -19,10 +19,22 @@ test_name: generate_abstract_deny_lookahead_test
         TuplePattern([
           AtomPattern("ok"),
           TuplePattern([
-            VariablePattern("_Result3"),
-            VariablePattern("_Remainder2"),
-            VariablePattern("_Position2"),
-            VariablePattern("_Memo2"),
+            VariablePattern(
+              "_Result3",
+              Generated,
+            ),
+            VariablePattern(
+              "_Remainder2",
+              Generated,
+            ),
+            VariablePattern(
+              "_Position2",
+              Generated,
+            ),
+            VariablePattern(
+              "_Memo2",
+              Generated,
+            ),
           ]),
         ]),
         [
@@ -30,7 +42,10 @@ test_name: generate_abstract_deny_lookahead_test
             Atom("error"),
             Tuple([
               Atom("no_match"),
-              Variable("_Memo2"),
+              Variable(
+                "_Memo2",
+                Generated,
+              ),
             ]),
           ]),
         ],
@@ -39,28 +54,39 @@ test_name: generate_abstract_deny_lookahead_test
         TuplePattern([
           AtomPattern("error"),
           TuplePattern([
-            VariablePattern("_Error2"),
-            VariablePattern("_Memo2"),
+            VariablePattern(
+              "_Error2",
+              Generated,
+            ),
+            VariablePattern(
+              "_Memo2",
+              Generated,
+            ),
           ]),
         ]),
         [
           Case(
-            Variable("Input"),
+            Variable("Input", Generated),
             [
               CaseClause(
                 BinaryPattern([
                   BinaryVariable(
                     "_Char4",
                     [Utf8],
+                    Generated,
                   ),
                   BinaryVariable(
                     "_Remainder3",
                     [Bytes],
+                    Generated,
                   ),
                 ]),
                 [
                   Match(
-                    VariablePattern("_Position3"),
+                    VariablePattern(
+                      "_Position3",
+                      Generated,
+                    ),
                     Apply(
                       LocalFunction("advance_position___"),
                       [
@@ -68,9 +94,13 @@ test_name: generate_abstract_deny_lookahead_test
                           BinaryVariable(
                             "_Char4",
                             [Utf8],
+                            Generated,
                           ),
                         ]),
-                        Variable("Position"),
+                        Variable(
+                          "Position",
+                          Generated,
+                        ),
                       ],
                     ),
                   ),
@@ -83,12 +113,22 @@ test_name: generate_abstract_deny_lookahead_test
                           BinaryVariable(
                             "_Char4",
                             [Utf8],
+                            Generated,
                           ),
                         ]),
                       ]),
-                      Variable("_Remainder3"),
-                      Variable("_Position3"),
-                      Variable("_Memo2"),
+                      Variable(
+                        "_Remainder3",
+                        Generated,
+                      ),
+                      Variable(
+                        "_Position3",
+                        Generated,
+                      ),
+                      Variable(
+                        "_Memo2",
+                        Generated,
+                      ),
                     ]),
                   ]),
                 ],
@@ -100,7 +140,10 @@ test_name: generate_abstract_deny_lookahead_test
                     Atom("error"),
                     Tuple([
                       Atom("no_match"),
-                      Variable("_Memo2"),
+                      Variable(
+                        "_Memo2",
+                        Generated,
+                      ),
                     ]),
                   ]),
                 ],

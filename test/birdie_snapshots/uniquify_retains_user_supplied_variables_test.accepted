@@ -7,13 +7,22 @@ title: uniquify_retains_user_supplied_variables_test
     "a",
     FunctionClause(
       [
-        VariablePattern("Input_1"),
-        VariablePattern("Position_2"),
-        VariablePattern("Memo_3"),
+        VariablePattern(
+          "Input_1",
+          Generated,
+        ),
+        VariablePattern(
+          "Position_2",
+          Generated,
+        ),
+        VariablePattern(
+          "Memo_3",
+          Generated,
+        ),
       ],
       [
         Case(
-          Variable("Input_1"),
+          Variable("Input_1", Generated),
           [
             CaseClause(
               BinaryPattern([
@@ -21,18 +30,25 @@ title: uniquify_retains_user_supplied_variables_test
                 BinaryVariable(
                   "Remainder_4",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("Position_5"),
+                  VariablePattern(
+                    "Position_5",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("todo"),
                       ]),
-                      Variable("Position_2"),
+                      Variable(
+                        "Position_2",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -42,9 +58,18 @@ title: uniquify_retains_user_supplied_variables_test
                     Binary([
                       BinaryStringField("todo"),
                     ]),
-                    Variable("Remainder_4"),
-                    Variable("Position_5"),
-                    Variable("Memo_3"),
+                    Variable(
+                      "Remainder_4",
+                      Generated,
+                    ),
+                    Variable(
+                      "Position_5",
+                      Generated,
+                    ),
+                    Variable(
+                      "Memo_3",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -55,23 +80,33 @@ title: uniquify_retains_user_supplied_variables_test
                 BinaryVariable(
                   "Remainder_6",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("Position_7"),
+                  VariablePattern(
+                    "Position_7",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("do_this"),
                       ]),
-                      Variable("Position_2"),
+                      Variable(
+                        "Position_2",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
                 Case(
-                  Variable("Remainder_6"),
+                  Variable(
+                    "Remainder_6",
+                    Generated,
+                  ),
                   [
                     CaseClause(
                       BinaryPattern([
@@ -79,24 +114,34 @@ title: uniquify_retains_user_supplied_variables_test
                         BinaryVariable(
                           "Remainder_8",
                           [Bytes],
+                          Generated,
                         ),
                       ]),
                       [
                         Match(
-                          VariablePattern("Position_9"),
+                          VariablePattern(
+                            "Position_9",
+                            Generated,
+                          ),
                           Apply(
                             LocalFunction("advance_position___"),
                             [
                               Binary([
                                 BinaryStringField("doing"),
                               ]),
-                              Variable("Position_7"),
+                              Variable(
+                                "Position_7",
+                                Generated,
+                              ),
                             ],
                           ),
                         ),
                         Block([
                           Match(
-                            VariablePattern("B"),
+                            VariablePattern(
+                              "B",
+                              User,
+                            ),
                             Binary([
                               BinaryStringField("doing"),
                             ]),
@@ -104,10 +149,22 @@ title: uniquify_retains_user_supplied_variables_test
                           Tuple([
                             Atom("ok"),
                             Tuple([
-                              Variable("B"),
-                              Variable("Remainder_8"),
-                              Variable("Position_9"),
-                              Variable("Memo_3"),
+                              Variable(
+                                "B",
+                                User,
+                              ),
+                              Variable(
+                                "Remainder_8",
+                                Generated,
+                              ),
+                              Variable(
+                                "Position_9",
+                                Generated,
+                              ),
+                              Variable(
+                                "Memo_3",
+                                Generated,
+                              ),
                             ]),
                           ]),
                         ]),
@@ -117,7 +174,10 @@ title: uniquify_retains_user_supplied_variables_test
                       Ignore,
                       [
                         Case(
-                          Variable("Input_1"),
+                          Variable(
+                            "Input_1",
+                            Generated,
+                          ),
                           [
                             CaseClause(
                               BinaryPattern([
@@ -127,18 +187,25 @@ title: uniquify_retains_user_supplied_variables_test
                                   [
                                     Bytes,
                                   ],
+                                  Generated,
                                 ),
                               ]),
                               [
                                 Match(
-                                  VariablePattern("Position_11"),
+                                  VariablePattern(
+                                    "Position_11",
+                                    Generated,
+                                  ),
                                   Apply(
                                     LocalFunction("advance_position___"),
                                     [
                                       Binary([
                                         BinaryStringField("done"),
                                       ]),
-                                      Variable("Position_2"),
+                                      Variable(
+                                        "Position_2",
+                                        Generated,
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -148,9 +215,18 @@ title: uniquify_retains_user_supplied_variables_test
                                     Binary([
                                       BinaryStringField("done"),
                                     ]),
-                                    Variable("Remainder_10"),
-                                    Variable("Position_11"),
-                                    Variable("Memo_3"),
+                                    Variable(
+                                      "Remainder_10",
+                                      Generated,
+                                    ),
+                                    Variable(
+                                      "Position_11",
+                                      Generated,
+                                    ),
+                                    Variable(
+                                      "Memo_3",
+                                      Generated,
+                                    ),
                                   ]),
                                 ]),
                               ],
@@ -162,7 +238,10 @@ title: uniquify_retains_user_supplied_variables_test
                                   Atom("error"),
                                   Tuple([
                                     Atom("no_match"),
-                                    Variable("Memo_3"),
+                                    Variable(
+                                      "Memo_3",
+                                      Generated,
+                                    ),
                                   ]),
                                 ]),
                               ],
@@ -181,18 +260,25 @@ title: uniquify_retains_user_supplied_variables_test
                 BinaryVariable(
                   "Remainder_12",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("Position_13"),
+                  VariablePattern(
+                    "Position_13",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("done"),
                       ]),
-                      Variable("Position_2"),
+                      Variable(
+                        "Position_2",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -202,9 +288,18 @@ title: uniquify_retains_user_supplied_variables_test
                     Binary([
                       BinaryStringField("done"),
                     ]),
-                    Variable("Remainder_12"),
-                    Variable("Position_13"),
-                    Variable("Memo_3"),
+                    Variable(
+                      "Remainder_12",
+                      Generated,
+                    ),
+                    Variable(
+                      "Position_13",
+                      Generated,
+                    ),
+                    Variable(
+                      "Memo_3",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -216,7 +311,10 @@ title: uniquify_retains_user_supplied_variables_test
                   Atom("error"),
                   Tuple([
                     Atom("no_match"),
-                    Variable("Memo_3"),
+                    Variable(
+                      "Memo_3",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],

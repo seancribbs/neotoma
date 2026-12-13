@@ -61,10 +61,24 @@ fn uniquify_clause(clause: erl.FunctionClause) -> erl.FunctionClause {
 
 fn uniquify_expr(env: Env, expr: erl.Expr) -> #(Env, erl.Expr) {
   case expr {
-    erl.Atom(_) | erl.Integer(_) | erl.ParsedExpr(_) -> #(env, expr)
-    erl.Variable(var) -> {
-      let assert Ok(name) = dict.get(env.vars, var)
-      #(env, erl.Variable(name))
+    erl.Atom(_)
+    | erl.Integer(_)
+    | erl.ParsedExpr(_)
+    | erl.Variable(_, erl.User) -> #(env, expr)
+    erl.Variable(var, erl.Generated) -> {
+      let name = case dict.get(env.vars, var) {
+        Ok(name) -> name
+        Error(_) -> {
+          let keys = dict.keys(env.vars) |> string.join(", ")
+          let msg =
+            "did not find variable '"
+            <> var
+            <> "' in expression. in-scope are "
+            <> keys
+          panic as msg
+        }
+      }
+      #(env, erl.Variable(name, erl.Generated))
     }
     erl.Tuple(fields) -> {
       let #(env, fields) = list.map_fold(fields, env, uniquify_expr_scoped)
@@ -79,10 +93,22 @@ fn uniquify_expr(env: Env, expr: erl.Expr) -> #(Env, erl.Expr) {
       let fields =
         list.map(fields, fn(f) {
           case f {
-            erl.BinaryStringField(string: _) -> f
-            erl.BinaryVariable(name:, types:) -> {
-              let assert Ok(name) = dict.get(env.vars, name)
-              erl.BinaryVariable(name:, types:)
+            erl.BinaryStringField(string: _)
+            | erl.BinaryVariable(source: erl.User, ..) -> f
+            erl.BinaryVariable(name:, types:, source: erl.Generated as source) -> {
+              let name = case dict.get(env.vars, name) {
+                Ok(name) -> name
+                Error(_) -> {
+                  let keys = dict.keys(env.vars) |> string.join(", ")
+                  let msg =
+                    "did not find variable '"
+                    <> name
+                    <> "' in binary constructor. in-scope are "
+                    <> keys
+                  panic as msg
+                }
+              }
+              erl.BinaryVariable(name:, types:, source:)
             }
           }
         })
@@ -163,12 +189,15 @@ fn uniquify_pattern(env: Env, pattern: erl.Pattern) -> #(Env, erl.Pattern) {
       let #(env, patterns) = list.map_fold(ps, env, uniquify_pattern)
       #(env, erl.TuplePattern(patterns))
     }
-    erl.VariablePattern(var) -> {
+    erl.VariablePattern(var, erl.User) -> {
+      #(Env(..env, vars: dict.insert(env.vars, var, var)), pattern)
+    }
+    erl.VariablePattern(var, erl.Generated) -> {
       case dict.get(env.vars, var) {
-        Ok(name) -> #(env, erl.VariablePattern(name))
+        Ok(name) -> #(env, erl.VariablePattern(name, erl.Generated))
         Error(_) -> {
           let #(new_var, env) = rename_variable(var, env)
-          #(env, erl.VariablePattern(new_var))
+          #(env, erl.VariablePattern(new_var, erl.Generated))
         }
       }
     }
@@ -194,10 +223,11 @@ fn uniquify_binary_pattern_field(
   binary_field: erl.BinaryField,
 ) -> #(Env, erl.BinaryField) {
   case binary_field {
-    erl.BinaryStringField(string: _) -> #(env, binary_field)
-    erl.BinaryVariable(name:, types:) -> {
+    erl.BinaryStringField(string: _)
+    | erl.BinaryVariable(source: erl.User, ..) -> #(env, binary_field)
+    erl.BinaryVariable(name:, types:, source:) -> {
       let #(fresh, env) = rename_variable(name, env)
-      #(env, erl.BinaryVariable(name: fresh, types:))
+      #(env, erl.BinaryVariable(name: fresh, types:, source:))
     }
   }
 }

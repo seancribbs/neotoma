@@ -7,13 +7,22 @@ title: flatten_cases_collapses_string_alternation_test
     "a",
     FunctionClause(
       [
-        VariablePattern("_Input"),
-        VariablePattern("_Position"),
-        VariablePattern("_Memo"),
+        VariablePattern(
+          "_Input",
+          Generated,
+        ),
+        VariablePattern(
+          "_Position",
+          Generated,
+        ),
+        VariablePattern(
+          "_Memo",
+          Generated,
+        ),
       ],
       [
         Case(
-          Variable("_Input"),
+          Variable("_Input", Generated),
           [
             CaseClause(
               BinaryPattern([
@@ -21,18 +30,25 @@ title: flatten_cases_collapses_string_alternation_test
                 BinaryVariable(
                   "_Remainder2",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position2"),
+                  VariablePattern(
+                    "_Position2",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("todo"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -42,9 +58,18 @@ title: flatten_cases_collapses_string_alternation_test
                     Binary([
                       BinaryStringField("todo"),
                     ]),
-                    Variable("_Remainder2"),
-                    Variable("_Position2"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Remainder2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Position2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -55,23 +80,33 @@ title: flatten_cases_collapses_string_alternation_test
                 BinaryVariable(
                   "_Remainder3",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position3"),
+                  VariablePattern(
+                    "_Position3",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("do_this"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
                 Case(
-                  Variable("_Remainder3"),
+                  Variable(
+                    "_Remainder3",
+                    Generated,
+                  ),
                   [
                     CaseClause(
                       BinaryPattern([
@@ -79,18 +114,25 @@ title: flatten_cases_collapses_string_alternation_test
                         BinaryVariable(
                           "_Remainder4",
                           [Bytes],
+                          Generated,
                         ),
                       ]),
                       [
                         Match(
-                          VariablePattern("_Position4"),
+                          VariablePattern(
+                            "_Position4",
+                            Generated,
+                          ),
                           Apply(
                             LocalFunction("advance_position___"),
                             [
                               Binary([
                                 BinaryStringField("doing"),
                               ]),
-                              Variable("_Position3"),
+                              Variable(
+                                "_Position3",
+                                Generated,
+                              ),
                             ],
                           ),
                         ),
@@ -105,9 +147,18 @@ title: flatten_cases_collapses_string_alternation_test
                                 BinaryStringField("doing"),
                               ]),
                             ]),
-                            Variable("_Remainder4"),
-                            Variable("_Position4"),
-                            Variable("_Memo"),
+                            Variable(
+                              "_Remainder4",
+                              Generated,
+                            ),
+                            Variable(
+                              "_Position4",
+                              Generated,
+                            ),
+                            Variable(
+                              "_Memo",
+                              Generated,
+                            ),
                           ]),
                         ]),
                       ],
@@ -116,7 +167,10 @@ title: flatten_cases_collapses_string_alternation_test
                       Ignore,
                       [
                         Case(
-                          Variable("_Input"),
+                          Variable(
+                            "_Input",
+                            Generated,
+                          ),
                           [
                             CaseClause(
                               BinaryPattern([
@@ -126,18 +180,25 @@ title: flatten_cases_collapses_string_alternation_test
                                   [
                                     Bytes,
                                   ],
+                                  Generated,
                                 ),
                               ]),
                               [
                                 Match(
-                                  VariablePattern("_Position4"),
+                                  VariablePattern(
+                                    "_Position4",
+                                    Generated,
+                                  ),
                                   Apply(
                                     LocalFunction("advance_position___"),
                                     [
                                       Binary([
                                         BinaryStringField("done"),
                                       ]),
-                                      Variable("_Position"),
+                                      Variable(
+                                        "_Position",
+                                        Generated,
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -147,9 +208,18 @@ title: flatten_cases_collapses_string_alternation_test
                                     Binary([
                                       BinaryStringField("done"),
                                     ]),
-                                    Variable("_Remainder4"),
-                                    Variable("_Position4"),
-                                    Variable("_Memo"),
+                                    Variable(
+                                      "_Remainder4",
+                                      Generated,
+                                    ),
+                                    Variable(
+                                      "_Position4",
+                                      Generated,
+                                    ),
+                                    Variable(
+                                      "_Memo",
+                                      Generated,
+                                    ),
                                   ]),
                                 ]),
                               ],
@@ -161,7 +231,10 @@ title: flatten_cases_collapses_string_alternation_test
                                   Atom("error"),
                                   Tuple([
                                     Atom("no_match"),
-                                    Variable("_Memo"),
+                                    Variable(
+                                      "_Memo",
+                                      Generated,
+                                    ),
                                   ]),
                                 ]),
                               ],
@@ -180,18 +253,25 @@ title: flatten_cases_collapses_string_alternation_test
                 BinaryVariable(
                   "_Remainder4",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position4"),
+                  VariablePattern(
+                    "_Position4",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("done"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -201,9 +281,18 @@ title: flatten_cases_collapses_string_alternation_test
                     Binary([
                       BinaryStringField("done"),
                     ]),
-                    Variable("_Remainder4"),
-                    Variable("_Position4"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Remainder4",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Position4",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -215,7 +304,10 @@ title: flatten_cases_collapses_string_alternation_test
                   Atom("error"),
                   Tuple([
                     Atom("no_match"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],

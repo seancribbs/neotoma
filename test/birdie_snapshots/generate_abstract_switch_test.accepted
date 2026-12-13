@@ -9,13 +9,22 @@ test_name: generate_abstract_switch_test
     "top",
     FunctionClause(
       [
-        VariablePattern("_Input"),
-        VariablePattern("_Position"),
-        VariablePattern("_Memo"),
+        VariablePattern(
+          "_Input",
+          Generated,
+        ),
+        VariablePattern(
+          "_Position",
+          Generated,
+        ),
+        VariablePattern(
+          "_Memo",
+          Generated,
+        ),
       ],
       [
         Case(
-          Variable("_Input"),
+          Variable("_Input", Generated),
           [
             CaseClause(
               BinaryPattern([
@@ -23,18 +32,25 @@ test_name: generate_abstract_switch_test
                 BinaryVariable(
                   "_Remainder2",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position2"),
+                  VariablePattern(
+                    "_Position2",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("new"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -44,9 +60,18 @@ test_name: generate_abstract_switch_test
                     Binary([
                       BinaryStringField("new"),
                     ]),
-                    Variable("_Remainder2"),
-                    Variable("_Position2"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Remainder2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Position2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -57,18 +82,25 @@ test_name: generate_abstract_switch_test
                 BinaryVariable(
                   "_Remainder2",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position2"),
+                  VariablePattern(
+                    "_Position2",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("neoverse"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -78,9 +110,18 @@ test_name: generate_abstract_switch_test
                     Binary([
                       BinaryStringField("neoverse"),
                     ]),
-                    Variable("_Remainder2"),
-                    Variable("_Position2"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Remainder2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Position2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -91,18 +132,25 @@ test_name: generate_abstract_switch_test
                 BinaryVariable(
                   "_Remainder2",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position2"),
+                  VariablePattern(
+                    "_Position2",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("neov"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -112,9 +160,18 @@ test_name: generate_abstract_switch_test
                     Binary([
                       BinaryStringField("neov"),
                     ]),
-                    Variable("_Remainder2"),
-                    Variable("_Position2"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Remainder2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Position2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -125,18 +182,25 @@ test_name: generate_abstract_switch_test
                 BinaryVariable(
                   "_Remainder2",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position2"),
+                  VariablePattern(
+                    "_Position2",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("neotoma"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -146,9 +210,18 @@ test_name: generate_abstract_switch_test
                     Binary([
                       BinaryStringField("neotoma"),
                     ]),
-                    Variable("_Remainder2"),
-                    Variable("_Position2"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Remainder2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Position2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -159,18 +232,25 @@ test_name: generate_abstract_switch_test
                 BinaryVariable(
                   "_Remainder2",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position2"),
+                  VariablePattern(
+                    "_Position2",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("neon-lights"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -180,9 +260,18 @@ test_name: generate_abstract_switch_test
                     Binary([
                       BinaryStringField("neon-lights"),
                     ]),
-                    Variable("_Remainder2"),
-                    Variable("_Position2"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Remainder2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Position2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -193,18 +282,25 @@ test_name: generate_abstract_switch_test
                 BinaryVariable(
                   "_Remainder2",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position2"),
+                  VariablePattern(
+                    "_Position2",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("neon"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -214,9 +310,18 @@ test_name: generate_abstract_switch_test
                     Binary([
                       BinaryStringField("neon"),
                     ]),
-                    Variable("_Remainder2"),
-                    Variable("_Position2"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Remainder2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Position2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -227,18 +332,25 @@ test_name: generate_abstract_switch_test
                 BinaryVariable(
                   "_Remainder2",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position2"),
+                  VariablePattern(
+                    "_Position2",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("neo"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -248,9 +360,18 @@ test_name: generate_abstract_switch_test
                     Binary([
                       BinaryStringField("neo"),
                     ]),
-                    Variable("_Remainder2"),
-                    Variable("_Position2"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Remainder2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Position2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -261,18 +382,25 @@ test_name: generate_abstract_switch_test
                 BinaryVariable(
                   "_Remainder2",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position2"),
+                  VariablePattern(
+                    "_Position2",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("nee"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -282,9 +410,18 @@ test_name: generate_abstract_switch_test
                     Binary([
                       BinaryStringField("nee"),
                     ]),
-                    Variable("_Remainder2"),
-                    Variable("_Position2"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Remainder2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Position2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -296,7 +433,10 @@ test_name: generate_abstract_switch_test
                   Atom("error"),
                   Tuple([
                     Atom("no_match"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],

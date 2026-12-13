@@ -114,8 +114,8 @@ fn expand_repetition_primary(
               ],
               option.Some(
                 code.Generated(mini_erl.Cons(
-                  mini_erl.Variable("_Head"),
-                  mini_erl.Variable("_Tail"),
+                  mini_erl.Variable("_Head", mini_erl.Generated),
+                  mini_erl.Variable("_Tail", mini_erl.Generated),
                 )),
               ),
             ),
@@ -146,15 +146,19 @@ fn expand_repetition_primary(
               ],
               option.Some(
                 code.Generated(mini_erl.Cons(
-                  mini_erl.Variable("_Head"),
-                  mini_erl.Variable("_Tail"),
+                  mini_erl.Variable("_Head", mini_erl.Generated),
+                  mini_erl.Variable("_Tail", mini_erl.Generated),
                 )),
               ),
             ),
             norep.Sequence(
               [norep.Primary(norep.Labeled(expr, "_Item"))],
               option.Some(
-                code.Generated(mini_erl.ListExpr([mini_erl.Variable("_Item")])),
+                code.Generated(
+                  mini_erl.ListExpr([
+                    mini_erl.Variable("_Item", mini_erl.Generated),
+                  ]),
+                ),
               ),
             ),
           ]),

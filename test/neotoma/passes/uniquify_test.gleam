@@ -69,7 +69,7 @@ pub fn uniquify_retains_user_supplied_variables_test() {
                   "B",
                 )),
               ],
-              option.Some(code.Generated(mini_erl.Variable("B"))),
+              option.Some(code.Generated(mini_erl.Variable("B", mini_erl.User))),
             ),
             g.Primary(g.Atomic(g.Terminal(g.String("done")))),
           ]),

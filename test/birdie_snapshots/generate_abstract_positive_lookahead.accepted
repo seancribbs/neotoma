@@ -6,7 +6,7 @@ test_name: generate_abstract_assert_lookahead_test
 ---
 [
   Case(
-    Variable("Input"),
+    Variable("Input", Generated),
     [
       CaseClause(
         BinaryPattern([
@@ -14,23 +14,30 @@ test_name: generate_abstract_assert_lookahead_test
           BinaryVariable(
             "_Remainder2",
             [Bytes],
+            Generated,
           ),
         ]),
         [
           Match(
-            VariablePattern("_Position2"),
+            VariablePattern(
+              "_Position2",
+              Generated,
+            ),
             Apply(
               LocalFunction("advance_position___"),
               [
                 Binary([
                   BinaryStringField("neo"),
                 ]),
-                Variable("Position"),
+                Variable(
+                  "Position",
+                  Generated,
+                ),
               ],
             ),
           ),
           Case(
-            Variable("Input"),
+            Variable("Input", Generated),
             [
               CaseClause(
                 BinaryPattern([
@@ -38,18 +45,25 @@ test_name: generate_abstract_assert_lookahead_test
                   BinaryVariable(
                     "_Remainder3",
                     [Bytes],
+                    Generated,
                   ),
                 ]),
                 [
                   Match(
-                    VariablePattern("_Position3"),
+                    VariablePattern(
+                      "_Position3",
+                      Generated,
+                    ),
                     Apply(
                       LocalFunction("advance_position___"),
                       [
                         Binary([
                           BinaryStringField("neotoma"),
                         ]),
-                        Variable("Position"),
+                        Variable(
+                          "Position",
+                          Generated,
+                        ),
                       ],
                     ),
                   ),
@@ -62,9 +76,18 @@ test_name: generate_abstract_assert_lookahead_test
                           BinaryStringField("neotoma"),
                         ]),
                       ]),
-                      Variable("_Remainder3"),
-                      Variable("_Position3"),
-                      Variable("Memo"),
+                      Variable(
+                        "_Remainder3",
+                        Generated,
+                      ),
+                      Variable(
+                        "_Position3",
+                        Generated,
+                      ),
+                      Variable(
+                        "Memo",
+                        Generated,
+                      ),
                     ]),
                   ]),
                 ],
@@ -73,7 +96,10 @@ test_name: generate_abstract_assert_lookahead_test
                 Ignore,
                 [
                   Case(
-                    Variable("Input"),
+                    Variable(
+                      "Input",
+                      Generated,
+                    ),
                     [
                       CaseClause(
                         BinaryPattern([
@@ -81,18 +107,25 @@ test_name: generate_abstract_assert_lookahead_test
                           BinaryVariable(
                             "_Remainder4",
                             [Bytes],
+                            Generated,
                           ),
                         ]),
                         [
                           Match(
-                            VariablePattern("_Position4"),
+                            VariablePattern(
+                              "_Position4",
+                              Generated,
+                            ),
                             Apply(
                               LocalFunction("advance_position___"),
                               [
                                 Binary([
                                   BinaryStringField("neon"),
                                 ]),
-                                Variable("Position"),
+                                Variable(
+                                  "Position",
+                                  Generated,
+                                ),
                               ],
                             ),
                           ),
@@ -106,9 +139,18 @@ test_name: generate_abstract_assert_lookahead_test
                                   BinaryStringField("neon"),
                                 ]),
                               ]),
-                              Variable("_Remainder4"),
-                              Variable("_Position4"),
-                              Variable("Memo"),
+                              Variable(
+                                "_Remainder4",
+                                Generated,
+                              ),
+                              Variable(
+                                "_Position4",
+                                Generated,
+                              ),
+                              Variable(
+                                "Memo",
+                                Generated,
+                              ),
                             ]),
                           ]),
                         ],
@@ -120,7 +162,10 @@ test_name: generate_abstract_assert_lookahead_test
                             Atom("error"),
                             Tuple([
                               Atom("no_match"),
-                              Variable("Memo"),
+                              Variable(
+                                "Memo",
+                                Generated,
+                              ),
                             ]),
                           ]),
                         ],
@@ -140,7 +185,10 @@ test_name: generate_abstract_assert_lookahead_test
             Atom("error"),
             Tuple([
               Atom("no_match"),
-              Variable("Memo"),
+              Variable(
+                "Memo",
+                Generated,
+              ),
             ]),
           ]),
         ],

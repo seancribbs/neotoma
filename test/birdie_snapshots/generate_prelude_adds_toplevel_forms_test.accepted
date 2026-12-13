@@ -8,13 +8,21 @@ title: generate_prelude_adds_toplevel_forms_test
   Function(
     "string",
     FunctionClause(
-      [VariablePattern("Input")],
+      [
+        VariablePattern(
+          "Input",
+          Generated,
+        ),
+      ],
       [
         Case(
           Apply(
             LocalFunction("a"),
             [
-              Variable("Input"),
+              Variable(
+                "Input",
+                Generated,
+              ),
               MapConstructor([
                 #(
                   Atom("offset"),
@@ -37,9 +45,18 @@ title: generate_prelude_adds_toplevel_forms_test
               TuplePattern([
                 AtomPattern("ok"),
                 TuplePattern([
-                  VariablePattern("Result"),
-                  VariablePattern("Remainder"),
-                  VariablePattern("Position"),
+                  VariablePattern(
+                    "Result",
+                    Generated,
+                  ),
+                  VariablePattern(
+                    "Remainder",
+                    Generated,
+                  ),
+                  VariablePattern(
+                    "Position",
+                    Generated,
+                  ),
                   Ignore,
                 ]),
               ]),
@@ -47,9 +64,18 @@ title: generate_prelude_adds_toplevel_forms_test
                 Tuple([
                   Atom("ok"),
                   Tuple([
-                    Variable("Result"),
-                    Variable("Remainder"),
-                    Variable("Position"),
+                    Variable(
+                      "Result",
+                      Generated,
+                    ),
+                    Variable(
+                      "Remainder",
+                      Generated,
+                    ),
+                    Variable(
+                      "Position",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -58,14 +84,20 @@ title: generate_prelude_adds_toplevel_forms_test
               TuplePattern([
                 AtomPattern("error"),
                 TuplePattern([
-                  VariablePattern("Error"),
+                  VariablePattern(
+                    "Error",
+                    Generated,
+                  ),
                   Ignore,
                 ]),
               ]),
               [
                 Tuple([
                   Atom("error"),
-                  Variable("Error"),
+                  Variable(
+                    "Error",
+                    Generated,
+                  ),
                 ]),
               ],
             ),
@@ -78,33 +110,56 @@ title: generate_prelude_adds_toplevel_forms_test
     "advance_position___",
     FunctionClause(
       [
-        VariablePattern("Bin"),
-        VariablePattern("Position"),
+        VariablePattern(
+          "Bin",
+          Generated,
+        ),
+        VariablePattern(
+          "Position",
+          Generated,
+        ),
       ],
       [
         Match(
           MapPattern([
             #(
               AtomPattern("offset"),
-              VariablePattern("Offset"),
+              VariablePattern(
+                "Offset",
+                Generated,
+              ),
             ),
             #(
               AtomPattern("line"),
-              VariablePattern("Line"),
+              VariablePattern(
+                "Line",
+                Generated,
+              ),
             ),
             #(
               AtomPattern("column"),
-              VariablePattern("Column"),
+              VariablePattern(
+                "Column",
+                Generated,
+              ),
             ),
           ]),
-          Variable("Position"),
+          Variable(
+            "Position",
+            Generated,
+          ),
         ),
         Case(
-          Variable("Bin"),
+          Variable("Bin", Generated),
           [
             CaseClause(
               BinaryPattern([]),
-              [Variable("Position")],
+              [
+                Variable(
+                  "Position",
+                  Generated,
+                ),
+              ],
             ),
             CaseClause(
               BinaryPattern([
@@ -113,18 +168,25 @@ title: generate_prelude_adds_toplevel_forms_test
                 BinaryVariable(
                   "Rest",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Apply(
                   LocalFunction("advance_position___"),
                   [
-                    Variable("Rest"),
+                    Variable(
+                      "Rest",
+                      Generated,
+                    ),
                     MapConstructor([
                       #(
                         Atom("offset"),
                         Infix(
-                          Variable("Offset"),
+                          Variable(
+                            "Offset",
+                            Generated,
+                          ),
                           Plus,
                           Integer(2),
                         ),
@@ -132,7 +194,10 @@ title: generate_prelude_adds_toplevel_forms_test
                       #(
                         Atom("line"),
                         Infix(
-                          Variable("Line"),
+                          Variable(
+                            "Line",
+                            Generated,
+                          ),
                           Plus,
                           Integer(1),
                         ),
@@ -153,18 +218,25 @@ title: generate_prelude_adds_toplevel_forms_test
                 BinaryVariable(
                   "Rest",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Apply(
                   LocalFunction("advance_position___"),
                   [
-                    Variable("Rest"),
+                    Variable(
+                      "Rest",
+                      Generated,
+                    ),
                     MapConstructor([
                       #(
                         Atom("offset"),
                         Infix(
-                          Variable("Offset"),
+                          Variable(
+                            "Offset",
+                            Generated,
+                          ),
                           Plus,
                           Integer(1),
                         ),
@@ -172,7 +244,10 @@ title: generate_prelude_adds_toplevel_forms_test
                       #(
                         Atom("line"),
                         Infix(
-                          Variable("Line"),
+                          Variable(
+                            "Line",
+                            Generated,
+                          ),
                           Plus,
                           Integer(1),
                         ),
@@ -191,15 +266,20 @@ title: generate_prelude_adds_toplevel_forms_test
                 BinaryVariable(
                   "Char",
                   [Utf8],
+                  Generated,
                 ),
                 BinaryVariable(
                   "Rest",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("CharLen"),
+                  VariablePattern(
+                    "CharLen",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("byte_size"),
                     [
@@ -210,7 +290,10 @@ title: generate_prelude_adds_toplevel_forms_test
                         ),
                         [
                           ListExpr([
-                            Variable("Char"),
+                            Variable(
+                              "Char",
+                              Generated,
+                            ),
                           ]),
                           Atom("utf8"),
                         ],
@@ -221,22 +304,37 @@ title: generate_prelude_adds_toplevel_forms_test
                 Apply(
                   LocalFunction("advance_position___"),
                   [
-                    Variable("Rest"),
+                    Variable(
+                      "Rest",
+                      Generated,
+                    ),
                     MapUpdate(
-                      Variable("Position"),
+                      Variable(
+                        "Position",
+                        Generated,
+                      ),
                       [
                         #(
                           Atom("offset"),
                           Infix(
-                            Variable("Offset"),
+                            Variable(
+                              "Offset",
+                              Generated,
+                            ),
                             Plus,
-                            Variable("CharLen"),
+                            Variable(
+                              "CharLen",
+                              Generated,
+                            ),
                           ),
                         ),
                         #(
                           Atom("column"),
                           Infix(
-                            Variable("Column"),
+                            Variable(
+                              "Column",
+                              Generated,
+                            ),
                             Plus,
                             Integer(1),
                           ),
@@ -256,13 +354,22 @@ title: generate_prelude_adds_toplevel_forms_test
     "a",
     FunctionClause(
       [
-        VariablePattern("_Input"),
-        VariablePattern("_Position"),
-        VariablePattern("_Memo"),
+        VariablePattern(
+          "_Input",
+          Generated,
+        ),
+        VariablePattern(
+          "_Position",
+          Generated,
+        ),
+        VariablePattern(
+          "_Memo",
+          Generated,
+        ),
       ],
       [
         Case(
-          Variable("_Input"),
+          Variable("_Input", Generated),
           [
             CaseClause(
               BinaryPattern([
@@ -270,18 +377,25 @@ title: generate_prelude_adds_toplevel_forms_test
                 BinaryVariable(
                   "_Remainder2",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position2"),
+                  VariablePattern(
+                    "_Position2",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("todo"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -291,9 +405,18 @@ title: generate_prelude_adds_toplevel_forms_test
                     Binary([
                       BinaryStringField("todo"),
                     ]),
-                    Variable("_Remainder2"),
-                    Variable("_Position2"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Remainder2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Position2",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -304,23 +427,33 @@ title: generate_prelude_adds_toplevel_forms_test
                 BinaryVariable(
                   "_Remainder3",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position3"),
+                  VariablePattern(
+                    "_Position3",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("do_this"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
                 Case(
-                  Variable("_Remainder3"),
+                  Variable(
+                    "_Remainder3",
+                    Generated,
+                  ),
                   [
                     CaseClause(
                       BinaryPattern([
@@ -328,18 +461,25 @@ title: generate_prelude_adds_toplevel_forms_test
                         BinaryVariable(
                           "_Remainder4",
                           [Bytes],
+                          Generated,
                         ),
                       ]),
                       [
                         Match(
-                          VariablePattern("_Position4"),
+                          VariablePattern(
+                            "_Position4",
+                            Generated,
+                          ),
                           Apply(
                             LocalFunction("advance_position___"),
                             [
                               Binary([
                                 BinaryStringField("doing"),
                               ]),
-                              Variable("_Position3"),
+                              Variable(
+                                "_Position3",
+                                Generated,
+                              ),
                             ],
                           ),
                         ),
@@ -354,9 +494,18 @@ title: generate_prelude_adds_toplevel_forms_test
                                 BinaryStringField("doing"),
                               ]),
                             ]),
-                            Variable("_Remainder4"),
-                            Variable("_Position4"),
-                            Variable("_Memo"),
+                            Variable(
+                              "_Remainder4",
+                              Generated,
+                            ),
+                            Variable(
+                              "_Position4",
+                              Generated,
+                            ),
+                            Variable(
+                              "_Memo",
+                              Generated,
+                            ),
                           ]),
                         ]),
                       ],
@@ -365,7 +514,10 @@ title: generate_prelude_adds_toplevel_forms_test
                       Ignore,
                       [
                         Case(
-                          Variable("_Input"),
+                          Variable(
+                            "_Input",
+                            Generated,
+                          ),
                           [
                             CaseClause(
                               BinaryPattern([
@@ -375,18 +527,25 @@ title: generate_prelude_adds_toplevel_forms_test
                                   [
                                     Bytes,
                                   ],
+                                  Generated,
                                 ),
                               ]),
                               [
                                 Match(
-                                  VariablePattern("_Position4"),
+                                  VariablePattern(
+                                    "_Position4",
+                                    Generated,
+                                  ),
                                   Apply(
                                     LocalFunction("advance_position___"),
                                     [
                                       Binary([
                                         BinaryStringField("done"),
                                       ]),
-                                      Variable("_Position"),
+                                      Variable(
+                                        "_Position",
+                                        Generated,
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -396,9 +555,18 @@ title: generate_prelude_adds_toplevel_forms_test
                                     Binary([
                                       BinaryStringField("done"),
                                     ]),
-                                    Variable("_Remainder4"),
-                                    Variable("_Position4"),
-                                    Variable("_Memo"),
+                                    Variable(
+                                      "_Remainder4",
+                                      Generated,
+                                    ),
+                                    Variable(
+                                      "_Position4",
+                                      Generated,
+                                    ),
+                                    Variable(
+                                      "_Memo",
+                                      Generated,
+                                    ),
                                   ]),
                                 ]),
                               ],
@@ -410,7 +578,10 @@ title: generate_prelude_adds_toplevel_forms_test
                                   Atom("error"),
                                   Tuple([
                                     Atom("no_match"),
-                                    Variable("_Memo"),
+                                    Variable(
+                                      "_Memo",
+                                      Generated,
+                                    ),
                                   ]),
                                 ]),
                               ],
@@ -429,18 +600,25 @@ title: generate_prelude_adds_toplevel_forms_test
                 BinaryVariable(
                   "_Remainder4",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position4"),
+                  VariablePattern(
+                    "_Position4",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("done"),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -450,9 +628,18 @@ title: generate_prelude_adds_toplevel_forms_test
                     Binary([
                       BinaryStringField("done"),
                     ]),
-                    Variable("_Remainder4"),
-                    Variable("_Position4"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Remainder4",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Position4",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -464,7 +651,10 @@ title: generate_prelude_adds_toplevel_forms_test
                   Atom("error"),
                   Tuple([
                     Atom("no_match"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],

@@ -12,16 +12,22 @@ Grammar(
           [
             Primary(Labeled(
               Primary(Atomic(Nonterminal("number"))),
-              "LRHead",
+              "_LRHead",
             )),
             Primary(Labeled(
               Primary(Atomic(Nonterminal("expression_tail"))),
-              "LRTail",
+              "_LRTail",
             )),
           ],
           Some(Generated(Cons(
-            Variable("LRHead"),
-            Variable("LRTail"),
+            Variable(
+              "_LRHead",
+              Generated,
+            ),
+            Variable(
+              "_LRTail",
+              Generated,
+            ),
           ))),
         ),
       ]),

@@ -38,11 +38,14 @@ pub fn generate_rule(
       [
         a.Match(
           a.MapPattern([
-            #(a.AtomPattern("offset"), a.VariablePattern("_Offset")),
+            #(
+              a.AtomPattern("offset"),
+              a.VariablePattern("_Offset", a.Generated),
+            ),
           ]),
-          a.Variable("_Position"),
+          a.Variable("_Position", a.Generated),
         ),
-        a.Case(a.Variable("_Memo"), [
+        a.Case(a.Variable("_Memo", a.Generated), [
           // #{ {'temp', Offset} := {ok, {MemoResult, MemoRemainder, MemoPosition}} } ->
           //    {ok, {MemoResult, MemoRemainder, MemoPosition, Memo}};
           a.CaseClause(
@@ -50,14 +53,14 @@ pub fn generate_rule(
               #(
                 a.TuplePattern([
                   a.AtomPattern(definition.name),
-                  a.VariablePattern("_Offset"),
+                  a.VariablePattern("_Offset", a.Generated),
                 ]),
                 a.TuplePattern([
                   a.AtomPattern("ok"),
                   a.TuplePattern([
-                    a.VariablePattern("_MemoResult"),
-                    a.VariablePattern("_MemoRemainder"),
-                    a.VariablePattern("_MemoPosition"),
+                    a.VariablePattern("_MemoResult", a.Generated),
+                    a.VariablePattern("_MemoRemainder", a.Generated),
+                    a.VariablePattern("_MemoPosition", a.Generated),
                   ]),
                 ]),
               ),
@@ -66,10 +69,10 @@ pub fn generate_rule(
               a.Tuple([
                 a.Atom("ok"),
                 a.Tuple([
-                  a.Variable("_MemoResult"),
-                  a.Variable("_MemoRemainder"),
-                  a.Variable("_MemoPosition"),
-                  a.Variable("_Memo"),
+                  a.Variable("_MemoResult", a.Generated),
+                  a.Variable("_MemoRemainder", a.Generated),
+                  a.Variable("_MemoPosition", a.Generated),
+                  a.Variable("_Memo", a.Generated),
                 ]),
               ]),
             ],
@@ -79,11 +82,11 @@ pub fn generate_rule(
               #(
                 a.TuplePattern([
                   a.AtomPattern(definition.name),
-                  a.VariablePattern("_Offset"),
+                  a.VariablePattern("_Offset", a.Generated),
                 ]),
                 a.TuplePattern([
                   a.AtomPattern("error"),
-                  a.VariablePattern("_MemoError"),
+                  a.VariablePattern("_MemoError", a.Generated),
                 ]),
               ),
             ]),
@@ -91,44 +94,47 @@ pub fn generate_rule(
               a.Tuple([
                 a.Atom("error"),
                 a.Tuple([
-                  a.Variable("_MemoError"),
-                  a.Variable("_Memo"),
+                  a.Variable("_MemoError", a.Generated),
+                  a.Variable("_Memo", a.Generated),
                 ]),
               ]),
             ],
           ),
           a.CaseClause(a.Ignore, [
-            a.Match(a.VariablePattern("_ParseResult"), a.Block(inner)),
-            a.Case(a.Variable("_ParseResult"), [
+            a.Match(
+              a.VariablePattern("_ParseResult", a.Generated),
+              a.Block(inner),
+            ),
+            a.Case(a.Variable("_ParseResult", a.Generated), [
               a.CaseClause(
                 a.TuplePattern([
                   a.AtomPattern("ok"),
                   a.TuplePattern([
-                    a.VariablePattern("_ParseValue"),
-                    a.VariablePattern("_ParseRemainder"),
-                    a.VariablePattern("_ParsePosition"),
-                    a.VariablePattern("_ParseMemo"),
+                    a.VariablePattern("_ParseValue", a.Generated),
+                    a.VariablePattern("_ParseRemainder", a.Generated),
+                    a.VariablePattern("_ParsePosition", a.Generated),
+                    a.VariablePattern("_ParseMemo", a.Generated),
                   ]),
                 ]),
                 [
                   a.Tuple([
                     a.Atom("ok"),
                     a.Tuple([
-                      a.Variable("_ParseValue"),
-                      a.Variable("_ParseRemainder"),
-                      a.Variable("_ParsePosition"),
-                      a.MapUpdate(a.Variable("_ParseMemo"), [
+                      a.Variable("_ParseValue", a.Generated),
+                      a.Variable("_ParseRemainder", a.Generated),
+                      a.Variable("_ParsePosition", a.Generated),
+                      a.MapUpdate(a.Variable("_ParseMemo", a.Generated), [
                         #(
                           a.Tuple([
                             nt,
-                            a.Variable("_Offset"),
+                            a.Variable("_Offset", a.Generated),
                           ]),
                           a.Tuple([
                             a.Atom("ok"),
                             a.Tuple([
-                              a.Variable("_ParseValue"),
-                              a.Variable("_ParseRemainder"),
-                              a.Variable("_ParsePosition"),
+                              a.Variable("_ParseValue", a.Generated),
+                              a.Variable("_ParseRemainder", a.Generated),
+                              a.Variable("_ParsePosition", a.Generated),
                             ]),
                           ]),
                         ),
@@ -141,22 +147,25 @@ pub fn generate_rule(
                 a.TuplePattern([
                   a.AtomPattern("error"),
                   a.TuplePattern([
-                    a.VariablePattern("_ParseError"),
-                    a.VariablePattern("_ParseMemo"),
+                    a.VariablePattern("_ParseError", a.Generated),
+                    a.VariablePattern("_ParseMemo", a.Generated),
                   ]),
                 ]),
                 [
                   a.Tuple([
                     a.Atom("error"),
                     a.Tuple([
-                      a.Variable("_ParseError"),
-                      a.MapUpdate(a.Variable("_ParseMemo"), [
+                      a.Variable("_ParseError", a.Generated),
+                      a.MapUpdate(a.Variable("_ParseMemo", a.Generated), [
                         #(
                           a.Tuple([
                             nt,
-                            a.Variable("_Offset"),
+                            a.Variable("_Offset", a.Generated),
                           ]),
-                          a.Tuple([a.Atom("error"), a.Variable("_ParseError")]),
+                          a.Tuple([
+                            a.Atom("error"),
+                            a.Variable("_ParseError", a.Generated),
+                          ]),
                         ),
                       ]),
                     ]),
@@ -174,9 +183,9 @@ pub fn generate_rule(
     definition.name,
     a.FunctionClause(
       [
-        a.VariablePattern("_Input"),
-        a.VariablePattern("_Position"),
-        a.VariablePattern("_Memo"),
+        a.VariablePattern("_Input", a.Generated),
+        a.VariablePattern("_Position", a.Generated),
+        a.VariablePattern("_Memo", a.Generated),
       ],
       wrapper,
     ),
@@ -189,16 +198,21 @@ fn default_success(value, remainder, position, memo) {
       a.Atom("ok"),
       a.Tuple([
         value,
-        a.Variable(remainder),
-        a.Variable(position),
-        a.Variable(memo),
+        a.Variable(remainder, a.Generated),
+        a.Variable(position, a.Generated),
+        a.Variable(memo, a.Generated),
       ]),
     ]),
   ]
 }
 
 fn default_failure(memo) {
-  [a.Tuple([a.Atom("error"), a.Tuple([a.Atom("no_match"), a.Variable(memo)])])]
+  [
+    a.Tuple([
+      a.Atom("error"),
+      a.Tuple([a.Atom("no_match"), a.Variable(memo, a.Generated)]),
+    ]),
+  ]
 }
 
 pub fn generate_expression(
@@ -347,11 +361,15 @@ fn generate_primary(
       generate_expression(expr, input_stack, success, failure)
     }
     g.Labeled(expr, binding) -> {
+      let source = case binding {
+        "_" <> _ -> a.Generated
+        _ -> a.User
+      }
       let success: SuccessCont = fn(result, remainder, position, memo) {
         [
           a.Block([
-            a.Match(a.VariablePattern(binding), result),
-            ..success(a.Variable(binding), remainder, position, memo)
+            a.Match(a.VariablePattern(binding, source), result),
+            ..success(a.Variable(binding, source), remainder, position, memo)
           ]),
         ]
       }
@@ -379,14 +397,18 @@ fn generate_primary(
         a.CaseClause(
           a.BinaryPattern([
             a.BinaryStringField(str),
-            a.BinaryVariable(name: remainder, types: [a.Bytes]),
+            a.BinaryVariable(
+              name: remainder,
+              types: [a.Bytes],
+              source: a.Generated,
+            ),
           ]),
           [
             a.Match(
-              a.VariablePattern(new_position),
+              a.VariablePattern(new_position, a.Generated),
               a.Apply(a.LocalFunction(advance_fun_name), [
                 a.Binary([a.BinaryStringField(str)]),
-                a.Variable(position),
+                a.Variable(position, a.Generated),
               ]),
             ),
             ..success(
@@ -400,7 +422,7 @@ fn generate_primary(
       }
       [
         a.Case(
-          subject: a.Variable(input),
+          subject: a.Variable(input, a.Generated),
           clauses: list.append(clauses, [a.CaseClause(a.Ignore, failure(memo))]),
         ),
       ]
@@ -436,29 +458,34 @@ fn generate_atomic(
       [
         a.Case(
           subject: a.Apply(function: a.LocalFunction(name), arguments: [
-            a.Variable(input.0),
-            a.Variable(input.1),
-            a.Variable(input.2),
+            a.Variable(input.0, a.Generated),
+            a.Variable(input.1, a.Generated),
+            a.Variable(input.2, a.Generated),
           ]),
           clauses: [
             a.CaseClause(
               a.TuplePattern([
                 a.AtomPattern("ok"),
                 a.TuplePattern([
-                  a.VariablePattern(result),
-                  a.VariablePattern(remainder),
-                  a.VariablePattern(position),
-                  a.VariablePattern(memo),
+                  a.VariablePattern(result, a.Generated),
+                  a.VariablePattern(remainder, a.Generated),
+                  a.VariablePattern(position, a.Generated),
+                  a.VariablePattern(memo, a.Generated),
                 ]),
               ]),
-              success(a.Variable(result), remainder, position, memo),
+              success(
+                a.Variable(result, a.Generated),
+                remainder,
+                position,
+                memo,
+              ),
             ),
             a.CaseClause(
               a.TuplePattern([
                 a.AtomPattern("error"),
                 a.TuplePattern([
-                  a.VariablePattern(error),
-                  a.VariablePattern(memo),
+                  a.VariablePattern(error, a.Generated),
+                  a.VariablePattern(memo, a.Generated),
                 ]),
               ]),
               failure(memo),
@@ -479,22 +506,38 @@ fn generate_atomic(
         //       %% failure()
         //       {error, {no_match, Memo}}
         // end
-        a.Case(subject: a.Variable(input.0), clauses: [
+        a.Case(subject: a.Variable(input.0, a.Generated), clauses: [
           a.CaseClause(
             a.BinaryPattern([
-              a.BinaryVariable(name: char, types: [a.Utf8]),
-              a.BinaryVariable(name: remainder, types: [a.Bytes]),
+              a.BinaryVariable(name: char, types: [a.Utf8], source: a.Generated),
+              a.BinaryVariable(
+                name: remainder,
+                types: [a.Bytes],
+                source: a.Generated,
+              ),
             ]),
             [
               a.Match(
-                a.VariablePattern(position),
+                a.VariablePattern(position, a.Generated),
                 a.Apply(a.LocalFunction(advance_fun_name), [
-                  a.Binary([a.BinaryVariable(name: char, types: [a.Utf8])]),
-                  a.Variable(input.1),
+                  a.Binary([
+                    a.BinaryVariable(
+                      name: char,
+                      types: [a.Utf8],
+                      source: a.Generated,
+                    ),
+                  ]),
+                  a.Variable(input.1, a.Generated),
                 ]),
               ),
               ..success(
-                a.Binary([a.BinaryVariable(name: char, types: [a.Utf8])]),
+                a.Binary([
+                  a.BinaryVariable(
+                    name: char,
+                    types: [a.Utf8],
+                    source: a.Generated,
+                  ),
+                ]),
                 remainder,
                 position,
                 input.2,
@@ -515,18 +558,22 @@ fn generate_atomic(
       //       {error, no_match}
       // end
       [
-        a.Case(subject: a.Variable(input.0), clauses: [
+        a.Case(subject: a.Variable(input.0, a.Generated), clauses: [
           a.CaseClause(
             a.BinaryPattern([
               a.BinaryStringField(str),
-              a.BinaryVariable(name: remainder, types: [a.Bytes]),
+              a.BinaryVariable(
+                name: remainder,
+                types: [a.Bytes],
+                source: a.Generated,
+              ),
             ]),
             [
               a.Match(
-                a.VariablePattern(position),
+                a.VariablePattern(position, a.Generated),
                 a.Apply(a.LocalFunction(advance_fun_name), [
                   a.Binary([a.BinaryStringField(str)]),
-                  a.Variable(input.1),
+                  a.Variable(input.1, a.Generated),
                 ]),
               ),
               ..success(

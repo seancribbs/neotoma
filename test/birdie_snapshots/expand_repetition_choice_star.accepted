@@ -27,8 +27,8 @@ Grammar(
             )),
           ],
           Some(Generated(Cons(
-            Variable("_Head"),
-            Variable("_Tail"),
+            Variable("_Head", Generated),
+            Variable("_Tail", Generated),
           ))),
         ),
         Sequence(

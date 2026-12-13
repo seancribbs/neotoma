@@ -7,18 +7,36 @@ title: uniquify_renames_repetition_expansion_vars_test
     "root",
     FunctionClause(
       [
-        VariablePattern("Input_1"),
-        VariablePattern("Position_2"),
-        VariablePattern("Memo_3"),
+        VariablePattern(
+          "Input_1",
+          Generated,
+        ),
+        VariablePattern(
+          "Position_2",
+          Generated,
+        ),
+        VariablePattern(
+          "Memo_3",
+          Generated,
+        ),
       ],
       [
         Case(
           Apply(
             LocalFunction("seq_a_dot_star"),
             [
-              Variable("Input_1"),
-              Variable("Position_2"),
-              Variable("Memo_3"),
+              Variable(
+                "Input_1",
+                Generated,
+              ),
+              Variable(
+                "Position_2",
+                Generated,
+              ),
+              Variable(
+                "Memo_3",
+                Generated,
+              ),
             ],
           ),
           [
@@ -26,20 +44,44 @@ title: uniquify_renames_repetition_expansion_vars_test
               TuplePattern([
                 AtomPattern("ok"),
                 TuplePattern([
-                  VariablePattern("Result_4"),
-                  VariablePattern("Remainder_5"),
-                  VariablePattern("Position_6"),
-                  VariablePattern("Memo_7"),
+                  VariablePattern(
+                    "Result_4",
+                    Generated,
+                  ),
+                  VariablePattern(
+                    "Remainder_5",
+                    Generated,
+                  ),
+                  VariablePattern(
+                    "Position_6",
+                    Generated,
+                  ),
+                  VariablePattern(
+                    "Memo_7",
+                    Generated,
+                  ),
                 ]),
               ]),
               [
                 Tuple([
                   Atom("ok"),
                   Tuple([
-                    Variable("Result_4"),
-                    Variable("Remainder_5"),
-                    Variable("Position_6"),
-                    Variable("Memo_7"),
+                    Variable(
+                      "Result_4",
+                      Generated,
+                    ),
+                    Variable(
+                      "Remainder_5",
+                      Generated,
+                    ),
+                    Variable(
+                      "Position_6",
+                      Generated,
+                    ),
+                    Variable(
+                      "Memo_7",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -48,8 +90,14 @@ title: uniquify_renames_repetition_expansion_vars_test
               TuplePattern([
                 AtomPattern("error"),
                 TuplePattern([
-                  VariablePattern("Error_8"),
-                  VariablePattern("Memo_9"),
+                  VariablePattern(
+                    "Error_8",
+                    Generated,
+                  ),
+                  VariablePattern(
+                    "Memo_9",
+                    Generated,
+                  ),
                 ]),
               ]),
               [
@@ -57,7 +105,10 @@ title: uniquify_renames_repetition_expansion_vars_test
                   Atom("error"),
                   Tuple([
                     Atom("no_match"),
-                    Variable("Memo_9"),
+                    Variable(
+                      "Memo_9",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -71,36 +122,63 @@ title: uniquify_renames_repetition_expansion_vars_test
     "seq_a_dot_star",
     FunctionClause(
       [
-        VariablePattern("Input_1"),
-        VariablePattern("Position_2"),
-        VariablePattern("Memo_3"),
+        VariablePattern(
+          "Input_1",
+          Generated,
+        ),
+        VariablePattern(
+          "Position_2",
+          Generated,
+        ),
+        VariablePattern(
+          "Memo_3",
+          Generated,
+        ),
       ],
       [
         Match(
           MapPattern([
             #(
               AtomPattern("offset"),
-              VariablePattern("Offset_4"),
+              VariablePattern(
+                "Offset_4",
+                Generated,
+              ),
             ),
           ]),
-          Variable("Position_2"),
+          Variable(
+            "Position_2",
+            Generated,
+          ),
         ),
         Case(
-          Variable("Memo_3"),
+          Variable("Memo_3", Generated),
           [
             CaseClause(
               MapPattern([
                 #(
                   TuplePattern([
                     AtomPattern("seq_a_dot_star"),
-                    VariablePattern("Offset_4"),
+                    VariablePattern(
+                      "Offset_4",
+                      Generated,
+                    ),
                   ]),
                   TuplePattern([
                     AtomPattern("ok"),
                     TuplePattern([
-                      VariablePattern("MemoResult_5"),
-                      VariablePattern("MemoRemainder_6"),
-                      VariablePattern("MemoPosition_7"),
+                      VariablePattern(
+                        "MemoResult_5",
+                        Generated,
+                      ),
+                      VariablePattern(
+                        "MemoRemainder_6",
+                        Generated,
+                      ),
+                      VariablePattern(
+                        "MemoPosition_7",
+                        Generated,
+                      ),
                     ]),
                   ]),
                 ),
@@ -109,10 +187,22 @@ title: uniquify_renames_repetition_expansion_vars_test
                 Tuple([
                   Atom("ok"),
                   Tuple([
-                    Variable("MemoResult_5"),
-                    Variable("MemoRemainder_6"),
-                    Variable("MemoPosition_7"),
-                    Variable("Memo_3"),
+                    Variable(
+                      "MemoResult_5",
+                      Generated,
+                    ),
+                    Variable(
+                      "MemoRemainder_6",
+                      Generated,
+                    ),
+                    Variable(
+                      "MemoPosition_7",
+                      Generated,
+                    ),
+                    Variable(
+                      "Memo_3",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -122,11 +212,17 @@ title: uniquify_renames_repetition_expansion_vars_test
                 #(
                   TuplePattern([
                     AtomPattern("seq_a_dot_star"),
-                    VariablePattern("Offset_4"),
+                    VariablePattern(
+                      "Offset_4",
+                      Generated,
+                    ),
                   ]),
                   TuplePattern([
                     AtomPattern("error"),
-                    VariablePattern("MemoError_8"),
+                    VariablePattern(
+                      "MemoError_8",
+                      Generated,
+                    ),
                   ]),
                 ),
               ]),
@@ -134,8 +230,14 @@ title: uniquify_renames_repetition_expansion_vars_test
                 Tuple([
                   Atom("error"),
                   Tuple([
-                    Variable("MemoError_8"),
-                    Variable("Memo_3"),
+                    Variable(
+                      "MemoError_8",
+                      Generated,
+                    ),
+                    Variable(
+                      "Memo_3",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -144,10 +246,16 @@ title: uniquify_renames_repetition_expansion_vars_test
               Ignore,
               [
                 Match(
-                  VariablePattern("ParseResult_20"),
+                  VariablePattern(
+                    "ParseResult_20",
+                    Generated,
+                  ),
                   Block([
                     Case(
-                      Variable("Input_1"),
+                      Variable(
+                        "Input_1",
+                        Generated,
+                      ),
                       [
                         CaseClause(
                           BinaryPattern([
@@ -155,23 +263,33 @@ title: uniquify_renames_repetition_expansion_vars_test
                             BinaryVariable(
                               "Remainder_9",
                               [Bytes],
+                              Generated,
                             ),
                           ]),
                           [
                             Match(
-                              VariablePattern("Position_10"),
+                              VariablePattern(
+                                "Position_10",
+                                Generated,
+                              ),
                               Apply(
                                 LocalFunction("advance_position___"),
                                 [
                                   Binary([
                                     BinaryStringField("a"),
                                   ]),
-                                  Variable("Position_2"),
+                                  Variable(
+                                    "Position_2",
+                                    Generated,
+                                  ),
                                 ],
                               ),
                             ),
                             Case(
-                              Variable("Remainder_9"),
+                              Variable(
+                                "Remainder_9",
+                                Generated,
+                              ),
                               [
                                 CaseClause(
                                   BinaryPattern([
@@ -180,17 +298,22 @@ title: uniquify_renames_repetition_expansion_vars_test
                                       [
                                         Utf8,
                                       ],
+                                      Generated,
                                     ),
                                     BinaryVariable(
                                       "Remainder_12",
                                       [
                                         Bytes,
                                       ],
+                                      Generated,
                                     ),
                                   ]),
                                   [
                                     Match(
-                                      VariablePattern("Position_13"),
+                                      VariablePattern(
+                                        "Position_13",
+                                        Generated,
+                                      ),
                                       Apply(
                                         LocalFunction("advance_position___"),
                                         [
@@ -200,15 +323,22 @@ title: uniquify_renames_repetition_expansion_vars_test
                                               [
                                                 Utf8,
                                               ],
+                                              Generated,
                                             ),
                                           ]),
-                                          Variable("Position_10"),
+                                          Variable(
+                                            "Position_10",
+                                            Generated,
+                                          ),
                                         ],
                                       ),
                                     ),
                                     Block([
                                       Match(
-                                        VariablePattern("Head_14"),
+                                        VariablePattern(
+                                          "Head_14",
+                                          Generated,
+                                        ),
                                         ListExpr([
                                           Binary([
                                             BinaryStringField("a"),
@@ -219,6 +349,7 @@ title: uniquify_renames_repetition_expansion_vars_test
                                               [
                                                 Utf8,
                                               ],
+                                              Generated,
                                             ),
                                           ]),
                                         ]),
@@ -227,9 +358,18 @@ title: uniquify_renames_repetition_expansion_vars_test
                                         Apply(
                                           LocalFunction("seq_a_dot_star"),
                                           [
-                                            Variable("Remainder_12"),
-                                            Variable("Position_13"),
-                                            Variable("Memo_3"),
+                                            Variable(
+                                              "Remainder_12",
+                                              Generated,
+                                            ),
+                                            Variable(
+                                              "Position_13",
+                                              Generated,
+                                            ),
+                                            Variable(
+                                              "Memo_3",
+                                              Generated,
+                                            ),
                                           ],
                                         ),
                                         [
@@ -237,28 +377,61 @@ title: uniquify_renames_repetition_expansion_vars_test
                                             TuplePattern([
                                               AtomPattern("ok"),
                                               TuplePattern([
-                                                VariablePattern("Result_15"),
-                                                VariablePattern("Remainder_12"),
-                                                VariablePattern("Position_13"),
-                                                VariablePattern("Memo_16"),
+                                                VariablePattern(
+                                                  "Result_15",
+                                                  Generated,
+                                                ),
+                                                VariablePattern(
+                                                  "Remainder_12",
+                                                  Generated,
+                                                ),
+                                                VariablePattern(
+                                                  "Position_13",
+                                                  Generated,
+                                                ),
+                                                VariablePattern(
+                                                  "Memo_16",
+                                                  Generated,
+                                                ),
                                               ]),
                                             ]),
                                             [
                                               Block([
                                                 Match(
-                                                  VariablePattern("Tail_17"),
-                                                  Variable("Result_15"),
+                                                  VariablePattern(
+                                                    "Tail_17",
+                                                    Generated,
+                                                  ),
+                                                  Variable(
+                                                    "Result_15",
+                                                    Generated,
+                                                  ),
                                                 ),
                                                 Tuple([
                                                   Atom("ok"),
                                                   Tuple([
                                                     Cons(
-                                                      Variable("Head_14"),
-                                                      Variable("Tail_17"),
+                                                      Variable(
+                                                        "Head_14",
+                                                        Generated,
+                                                      ),
+                                                      Variable(
+                                                        "Tail_17",
+                                                        Generated,
+                                                      ),
                                                     ),
-                                                    Variable("Remainder_12"),
-                                                    Variable("Position_13"),
-                                                    Variable("Memo_16"),
+                                                    Variable(
+                                                      "Remainder_12",
+                                                      Generated,
+                                                    ),
+                                                    Variable(
+                                                      "Position_13",
+                                                      Generated,
+                                                    ),
+                                                    Variable(
+                                                      "Memo_16",
+                                                      Generated,
+                                                    ),
                                                   ]),
                                                 ]),
                                               ]),
@@ -268,8 +441,14 @@ title: uniquify_renames_repetition_expansion_vars_test
                                             TuplePattern([
                                               AtomPattern("error"),
                                               TuplePattern([
-                                                VariablePattern("Error_18"),
-                                                VariablePattern("Memo_19"),
+                                                VariablePattern(
+                                                  "Error_18",
+                                                  Generated,
+                                                ),
+                                                VariablePattern(
+                                                  "Memo_19",
+                                                  Generated,
+                                                ),
                                               ]),
                                             ]),
                                             [
@@ -278,9 +457,18 @@ title: uniquify_renames_repetition_expansion_vars_test
                                                 Tuple([
                                                   ListExpr([
                                                     ]),
-                                                  Variable("Input_1"),
-                                                  Variable("Position_2"),
-                                                  Variable("Memo_19"),
+                                                  Variable(
+                                                    "Input_1",
+                                                    Generated,
+                                                  ),
+                                                  Variable(
+                                                    "Position_2",
+                                                    Generated,
+                                                  ),
+                                                  Variable(
+                                                    "Memo_19",
+                                                    Generated,
+                                                  ),
                                                 ]),
                                               ]),
                                             ],
@@ -299,9 +487,18 @@ title: uniquify_renames_repetition_expansion_vars_test
                                       Tuple([
                                         ListExpr([
                                           ]),
-                                        Variable("Input_1"),
-                                        Variable("Position_2"),
-                                        Variable("Memo_3"),
+                                        Variable(
+                                          "Input_1",
+                                          Generated,
+                                        ),
+                                        Variable(
+                                          "Position_2",
+                                          Generated,
+                                        ),
+                                        Variable(
+                                          "Memo_3",
+                                          Generated,
+                                        ),
                                       ]),
                                     ]),
                                   ],
@@ -318,9 +515,18 @@ title: uniquify_renames_repetition_expansion_vars_test
                               Tuple([
                                 ListExpr([
                                   ]),
-                                Variable("Input_1"),
-                                Variable("Position_2"),
-                                Variable("Memo_3"),
+                                Variable(
+                                  "Input_1",
+                                  Generated,
+                                ),
+                                Variable(
+                                  "Position_2",
+                                  Generated,
+                                ),
+                                Variable(
+                                  "Memo_3",
+                                  Generated,
+                                ),
                               ]),
                             ]),
                           ],
@@ -330,39 +536,78 @@ title: uniquify_renames_repetition_expansion_vars_test
                   ]),
                 ),
                 Case(
-                  Variable("ParseResult_20"),
+                  Variable(
+                    "ParseResult_20",
+                    Generated,
+                  ),
                   [
                     CaseClause(
                       TuplePattern([
                         AtomPattern("ok"),
                         TuplePattern([
-                          VariablePattern("ParseValue_21"),
-                          VariablePattern("ParseRemainder_22"),
-                          VariablePattern("ParsePosition_23"),
-                          VariablePattern("ParseMemo_24"),
+                          VariablePattern(
+                            "ParseValue_21",
+                            Generated,
+                          ),
+                          VariablePattern(
+                            "ParseRemainder_22",
+                            Generated,
+                          ),
+                          VariablePattern(
+                            "ParsePosition_23",
+                            Generated,
+                          ),
+                          VariablePattern(
+                            "ParseMemo_24",
+                            Generated,
+                          ),
                         ]),
                       ]),
                       [
                         Tuple([
                           Atom("ok"),
                           Tuple([
-                            Variable("ParseValue_21"),
-                            Variable("ParseRemainder_22"),
-                            Variable("ParsePosition_23"),
+                            Variable(
+                              "ParseValue_21",
+                              Generated,
+                            ),
+                            Variable(
+                              "ParseRemainder_22",
+                              Generated,
+                            ),
+                            Variable(
+                              "ParsePosition_23",
+                              Generated,
+                            ),
                             MapUpdate(
-                              Variable("ParseMemo_24"),
+                              Variable(
+                                "ParseMemo_24",
+                                Generated,
+                              ),
                               [
                                 #(
                                   Tuple([
                                     Atom("seq_a_dot_star"),
-                                    Variable("Offset_4"),
+                                    Variable(
+                                      "Offset_4",
+                                      Generated,
+                                    ),
                                   ]),
                                   Tuple([
                                     Atom("ok"),
                                     Tuple([
-                                      Variable("ParseValue_21"),
-                                      Variable("ParseRemainder_22"),
-                                      Variable("ParsePosition_23"),
+                                      Variable(
+                                        "ParseValue_21",
+                                        Generated,
+                                      ),
+                                      Variable(
+                                        "ParseRemainder_22",
+                                        Generated,
+                                      ),
+                                      Variable(
+                                        "ParsePosition_23",
+                                        Generated,
+                                      ),
                                     ]),
                                   ]),
                                 ),
@@ -376,26 +621,44 @@ title: uniquify_renames_repetition_expansion_vars_test
                       TuplePattern([
                         AtomPattern("error"),
                         TuplePattern([
-                          VariablePattern("ParseError_25"),
-                          VariablePattern("ParseMemo_26"),
+                          VariablePattern(
+                            "ParseError_25",
+                            Generated,
+                          ),
+                          VariablePattern(
+                            "ParseMemo_26",
+                            Generated,
+                          ),
                         ]),
                       ]),
                       [
                         Tuple([
                           Atom("error"),
                           Tuple([
-                            Variable("ParseError_25"),
+                            Variable(
+                              "ParseError_25",
+                              Generated,
+                            ),
                             MapUpdate(
-                              Variable("ParseMemo_26"),
+                              Variable(
+                                "ParseMemo_26",
+                                Generated,
+                              ),
                               [
                                 #(
                                   Tuple([
                                     Atom("seq_a_dot_star"),
-                                    Variable("Offset_4"),
+                                    Variable(
+                                      "Offset_4",
+                                      Generated,
+                                    ),
                                   ]),
                                   Tuple([
                                     Atom("error"),
-                                    Variable("ParseError_25"),
+                                    Variable(
+                                      "ParseError_25",
+                                      Generated,
+                                    ),
                                   ]),
                                 ),
                               ],

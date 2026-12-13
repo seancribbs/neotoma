@@ -36,8 +36,8 @@ Grammar(
             )),
           ],
           Some(GeneratedCode(Cons(
-            Variable("_Head"),
-            Variable("_Tail"),
+            Variable("_Head", Generated),
+            Variable("_Tail", Generated),
           ))),
         ),
         Sequence(
@@ -48,7 +48,7 @@ Grammar(
             )),
           ],
           Some(GeneratedCode(ListExpr([
-            Variable("_Item"),
+            Variable("_Item", Generated),
           ]))),
         ),
       ]),

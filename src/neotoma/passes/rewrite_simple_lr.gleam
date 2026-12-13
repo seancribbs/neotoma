@@ -32,16 +32,16 @@ fn rewrite_simple_lr_rule(definition: g.Definition) -> List(g.Definition) {
                 list.map(non_lrs, fn(expr) {
                   g.Sequence(
                     [
-                      g.Primary(g.Labeled(expr, "LRHead")),
+                      g.Primary(g.Labeled(expr, "_LRHead")),
                       g.Primary(g.Labeled(
                         g.Primary(g.Atomic(g.Nonterminal(tail_name))),
-                        "LRTail",
+                        "_LRTail",
                       )),
                     ],
                     option.Some(
                       code.Generated(mini_erl.Cons(
-                        mini_erl.Variable("LRHead"),
-                        mini_erl.Variable("LRTail"),
+                        mini_erl.Variable("_LRHead", mini_erl.Generated),
+                        mini_erl.Variable("_LRTail", mini_erl.Generated),
                       )),
                     ),
                   )

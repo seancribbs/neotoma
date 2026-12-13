@@ -6,7 +6,7 @@ test_name: generate_abstract_two_primary_sequence_test
 ---
 [
   Case(
-    Variable("Input"),
+    Variable("Input", Generated),
     [
       CaseClause(
         BinaryPattern([
@@ -14,23 +14,33 @@ test_name: generate_abstract_two_primary_sequence_test
           BinaryVariable(
             "_Remainder2",
             [Bytes],
+            Generated,
           ),
         ]),
         [
           Match(
-            VariablePattern("_Position2"),
+            VariablePattern(
+              "_Position2",
+              Generated,
+            ),
             Apply(
               LocalFunction("advance_position___"),
               [
                 Binary([
                   BinaryStringField("neotoma"),
                 ]),
-                Variable("Position"),
+                Variable(
+                  "Position",
+                  Generated,
+                ),
               ],
             ),
           ),
           Case(
-            Variable("_Remainder2"),
+            Variable(
+              "_Remainder2",
+              Generated,
+            ),
             [
               CaseClause(
                 BinaryPattern([
@@ -38,18 +48,25 @@ test_name: generate_abstract_two_primary_sequence_test
                   BinaryVariable(
                     "_Remainder3",
                     [Bytes],
+                    Generated,
                   ),
                 ]),
                 [
                   Match(
-                    VariablePattern("_Position3"),
+                    VariablePattern(
+                      "_Position3",
+                      Generated,
+                    ),
                     Apply(
                       LocalFunction("advance_position___"),
                       [
                         Binary([
                           BinaryStringField("rocks"),
                         ]),
-                        Variable("_Position2"),
+                        Variable(
+                          "_Position2",
+                          Generated,
+                        ),
                       ],
                     ),
                   ),
@@ -64,9 +81,18 @@ test_name: generate_abstract_two_primary_sequence_test
                           BinaryStringField("rocks"),
                         ]),
                       ]),
-                      Variable("_Remainder3"),
-                      Variable("_Position3"),
-                      Variable("Memo"),
+                      Variable(
+                        "_Remainder3",
+                        Generated,
+                      ),
+                      Variable(
+                        "_Position3",
+                        Generated,
+                      ),
+                      Variable(
+                        "Memo",
+                        Generated,
+                      ),
                     ]),
                   ]),
                 ],
@@ -78,7 +104,10 @@ test_name: generate_abstract_two_primary_sequence_test
                     Atom("error"),
                     Tuple([
                       Atom("no_match"),
-                      Variable("Memo"),
+                      Variable(
+                        "Memo",
+                        Generated,
+                      ),
                     ]),
                   ]),
                 ],
@@ -94,7 +123,10 @@ test_name: generate_abstract_two_primary_sequence_test
             Atom("error"),
             Tuple([
               Atom("no_match"),
-              Variable("Memo"),
+              Variable(
+                "Memo",
+                Generated,
+              ),
             ]),
           ]),
         ],

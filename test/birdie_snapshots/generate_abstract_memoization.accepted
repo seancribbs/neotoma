@@ -9,13 +9,22 @@ test_name: generate_abstract_memoization_test
     "start",
     FunctionClause(
       [
-        VariablePattern("_Input"),
-        VariablePattern("_Position"),
-        VariablePattern("_Memo"),
+        VariablePattern(
+          "_Input",
+          Generated,
+        ),
+        VariablePattern(
+          "_Position",
+          Generated,
+        ),
+        VariablePattern(
+          "_Memo",
+          Generated,
+        ),
       ],
       [
         Case(
-          Variable("_Input"),
+          Variable("_Input", Generated),
           [
             CaseClause(
               BinaryPattern([
@@ -23,18 +32,25 @@ test_name: generate_abstract_memoization_test
                 BinaryVariable(
                   "_Remainder2",
                   [Bytes],
+                  Generated,
                 ),
               ]),
               [
                 Match(
-                  VariablePattern("_Position2"),
+                  VariablePattern(
+                    "_Position2",
+                    Generated,
+                  ),
                   Apply(
                     LocalFunction("advance_position___"),
                     [
                       Binary([
                         BinaryStringField("("),
                       ]),
-                      Variable("_Position"),
+                      Variable(
+                        "_Position",
+                        Generated,
+                      ),
                     ],
                   ),
                 ),
@@ -42,9 +58,18 @@ test_name: generate_abstract_memoization_test
                   Apply(
                     LocalFunction("inner_plus"),
                     [
-                      Variable("_Remainder2"),
-                      Variable("_Position2"),
-                      Variable("_Memo"),
+                      Variable(
+                        "_Remainder2",
+                        Generated,
+                      ),
+                      Variable(
+                        "_Position2",
+                        Generated,
+                      ),
+                      Variable(
+                        "_Memo",
+                        Generated,
+                      ),
                     ],
                   ),
                   [
@@ -52,15 +77,30 @@ test_name: generate_abstract_memoization_test
                       TuplePattern([
                         AtomPattern("ok"),
                         TuplePattern([
-                          VariablePattern("_Result4"),
-                          VariablePattern("_Remainder3"),
-                          VariablePattern("_Position3"),
-                          VariablePattern("_Memo3"),
+                          VariablePattern(
+                            "_Result4",
+                            Generated,
+                          ),
+                          VariablePattern(
+                            "_Remainder3",
+                            Generated,
+                          ),
+                          VariablePattern(
+                            "_Position3",
+                            Generated,
+                          ),
+                          VariablePattern(
+                            "_Memo3",
+                            Generated,
+                          ),
                         ]),
                       ]),
                       [
                         Case(
-                          Variable("_Remainder3"),
+                          Variable(
+                            "_Remainder3",
+                            Generated,
+                          ),
                           [
                             CaseClause(
                               BinaryPattern([
@@ -70,18 +110,25 @@ test_name: generate_abstract_memoization_test
                                   [
                                     Bytes,
                                   ],
+                                  Generated,
                                 ),
                               ]),
                               [
                                 Match(
-                                  VariablePattern("_Position4"),
+                                  VariablePattern(
+                                    "_Position4",
+                                    Generated,
+                                  ),
                                   Apply(
                                     LocalFunction("advance_position___"),
                                     [
                                       Binary([
                                         BinaryStringField(")"),
                                       ]),
-                                      Variable("_Position3"),
+                                      Variable(
+                                        "_Position3",
+                                        Generated,
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -92,14 +139,26 @@ test_name: generate_abstract_memoization_test
                                       Binary([
                                         BinaryStringField("("),
                                       ]),
-                                      Variable("_Result4"),
+                                      Variable(
+                                        "_Result4",
+                                        Generated,
+                                      ),
                                       Binary([
                                         BinaryStringField(")"),
                                       ]),
                                     ]),
-                                    Variable("_Remainder4"),
-                                    Variable("_Position4"),
-                                    Variable("_Memo3"),
+                                    Variable(
+                                      "_Remainder4",
+                                      Generated,
+                                    ),
+                                    Variable(
+                                      "_Position4",
+                                      Generated,
+                                    ),
+                                    Variable(
+                                      "_Memo3",
+                                      Generated,
+                                    ),
                                   ]),
                                 ]),
                               ],
@@ -111,7 +170,10 @@ test_name: generate_abstract_memoization_test
                                   Atom("error"),
                                   Tuple([
                                     Atom("no_match"),
-                                    Variable("_Memo3"),
+                                    Variable(
+                                      "_Memo3",
+                                      Generated,
+                                    ),
                                   ]),
                                 ]),
                               ],
@@ -124,8 +186,14 @@ test_name: generate_abstract_memoization_test
                       TuplePattern([
                         AtomPattern("error"),
                         TuplePattern([
-                          VariablePattern("_Error3"),
-                          VariablePattern("_Memo3"),
+                          VariablePattern(
+                            "_Error3",
+                            Generated,
+                          ),
+                          VariablePattern(
+                            "_Memo3",
+                            Generated,
+                          ),
                         ]),
                       ]),
                       [
@@ -133,7 +201,10 @@ test_name: generate_abstract_memoization_test
                           Atom("error"),
                           Tuple([
                             Atom("no_match"),
-                            Variable("_Memo3"),
+                            Variable(
+                              "_Memo3",
+                              Generated,
+                            ),
                           ]),
                         ]),
                       ],
@@ -149,7 +220,10 @@ test_name: generate_abstract_memoization_test
                   Atom("error"),
                   Tuple([
                     Atom("no_match"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -163,36 +237,63 @@ test_name: generate_abstract_memoization_test
     "inner_plus",
     FunctionClause(
       [
-        VariablePattern("_Input"),
-        VariablePattern("_Position"),
-        VariablePattern("_Memo"),
+        VariablePattern(
+          "_Input",
+          Generated,
+        ),
+        VariablePattern(
+          "_Position",
+          Generated,
+        ),
+        VariablePattern(
+          "_Memo",
+          Generated,
+        ),
       ],
       [
         Match(
           MapPattern([
             #(
               AtomPattern("offset"),
-              VariablePattern("_Offset"),
+              VariablePattern(
+                "_Offset",
+                Generated,
+              ),
             ),
           ]),
-          Variable("_Position"),
+          Variable(
+            "_Position",
+            Generated,
+          ),
         ),
         Case(
-          Variable("_Memo"),
+          Variable("_Memo", Generated),
           [
             CaseClause(
               MapPattern([
                 #(
                   TuplePattern([
                     AtomPattern("inner_plus"),
-                    VariablePattern("_Offset"),
+                    VariablePattern(
+                      "_Offset",
+                      Generated,
+                    ),
                   ]),
                   TuplePattern([
                     AtomPattern("ok"),
                     TuplePattern([
-                      VariablePattern("_MemoResult"),
-                      VariablePattern("_MemoRemainder"),
-                      VariablePattern("_MemoPosition"),
+                      VariablePattern(
+                        "_MemoResult",
+                        Generated,
+                      ),
+                      VariablePattern(
+                        "_MemoRemainder",
+                        Generated,
+                      ),
+                      VariablePattern(
+                        "_MemoPosition",
+                        Generated,
+                      ),
                     ]),
                   ]),
                 ),
@@ -201,10 +302,22 @@ test_name: generate_abstract_memoization_test
                 Tuple([
                   Atom("ok"),
                   Tuple([
-                    Variable("_MemoResult"),
-                    Variable("_MemoRemainder"),
-                    Variable("_MemoPosition"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_MemoResult",
+                      Generated,
+                    ),
+                    Variable(
+                      "_MemoRemainder",
+                      Generated,
+                    ),
+                    Variable(
+                      "_MemoPosition",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -214,11 +327,17 @@ test_name: generate_abstract_memoization_test
                 #(
                   TuplePattern([
                     AtomPattern("inner_plus"),
-                    VariablePattern("_Offset"),
+                    VariablePattern(
+                      "_Offset",
+                      Generated,
+                    ),
                   ]),
                   TuplePattern([
                     AtomPattern("error"),
-                    VariablePattern("_MemoError"),
+                    VariablePattern(
+                      "_MemoError",
+                      Generated,
+                    ),
                   ]),
                 ),
               ]),
@@ -226,8 +345,14 @@ test_name: generate_abstract_memoization_test
                 Tuple([
                   Atom("error"),
                   Tuple([
-                    Variable("_MemoError"),
-                    Variable("_Memo"),
+                    Variable(
+                      "_MemoError",
+                      Generated,
+                    ),
+                    Variable(
+                      "_Memo",
+                      Generated,
+                    ),
                   ]),
                 ]),
               ],
@@ -236,25 +361,36 @@ test_name: generate_abstract_memoization_test
               Ignore,
               [
                 Match(
-                  VariablePattern("_ParseResult"),
+                  VariablePattern(
+                    "_ParseResult",
+                    Generated,
+                  ),
                   Block([
                     Case(
-                      Variable("_Input"),
+                      Variable(
+                        "_Input",
+                        Generated,
+                      ),
                       [
                         CaseClause(
                           BinaryPattern([
                             BinaryVariable(
                               "_Char3",
                               [Utf8],
+                              Generated,
                             ),
                             BinaryVariable(
                               "_Remainder2",
                               [Bytes],
+                              Generated,
                             ),
                           ]),
                           [
                             Match(
-                              VariablePattern("_Position2"),
+                              VariablePattern(
+                                "_Position2",
+                                Generated,
+                              ),
                               Apply(
                                 LocalFunction("advance_position___"),
                                 [
@@ -264,9 +400,13 @@ test_name: generate_abstract_memoization_test
                                       [
                                         Utf8,
                                       ],
+                                      Generated,
                                     ),
                                   ]),
-                                  Variable("_Position"),
+                                  Variable(
+                                    "_Position",
+                                    Generated,
+                                  ),
                                 ],
                               ),
                             ),
@@ -274,9 +414,18 @@ test_name: generate_abstract_memoization_test
                               Apply(
                                 LocalFunction("inner_plus"),
                                 [
-                                  Variable("_Remainder2"),
-                                  Variable("_Position2"),
-                                  Variable("_Memo"),
+                                  Variable(
+                                    "_Remainder2",
+                                    Generated,
+                                  ),
+                                  Variable(
+                                    "_Position2",
+                                    Generated,
+                                  ),
+                                  Variable(
+                                    "_Memo",
+                                    Generated,
+                                  ),
                                 ],
                               ),
                               [
@@ -284,10 +433,22 @@ test_name: generate_abstract_memoization_test
                                   TuplePattern([
                                     AtomPattern("ok"),
                                     TuplePattern([
-                                      VariablePattern("_Result4"),
-                                      VariablePattern("_Remainder3"),
-                                      VariablePattern("_Position3"),
-                                      VariablePattern("_Memo3"),
+                                      VariablePattern(
+                                        "_Result4",
+                                        Generated,
+                                      ),
+                                      VariablePattern(
+                                        "_Remainder3",
+                                        Generated,
+                                      ),
+                                      VariablePattern(
+                                        "_Position3",
+                                        Generated,
+                                      ),
+                                      VariablePattern(
+                                        "_Memo3",
+                                        Generated,
+                                      ),
                                     ]),
                                   ]),
                                   [
@@ -301,13 +462,26 @@ test_name: generate_abstract_memoization_test
                                               [
                                                 Utf8,
                                               ],
+                                              Generated,
                                             ),
                                           ]),
-                                          Variable("_Result4"),
+                                          Variable(
+                                            "_Result4",
+                                            Generated,
+                                          ),
                                         ]),
-                                        Variable("_Remainder3"),
-                                        Variable("_Position3"),
-                                        Variable("_Memo3"),
+                                        Variable(
+                                          "_Remainder3",
+                                          Generated,
+                                        ),
+                                        Variable(
+                                          "_Position3",
+                                          Generated,
+                                        ),
+                                        Variable(
+                                          "_Memo3",
+                                          Generated,
+                                        ),
                                       ]),
                                     ]),
                                   ],
@@ -316,13 +490,22 @@ test_name: generate_abstract_memoization_test
                                   TuplePattern([
                                     AtomPattern("error"),
                                     TuplePattern([
-                                      VariablePattern("_Error3"),
-                                      VariablePattern("_Memo3"),
+                                      VariablePattern(
+                                        "_Error3",
+                                        Generated,
+                                      ),
+                                      VariablePattern(
+                                        "_Memo3",
+                                        Generated,
+                                      ),
                                     ]),
                                   ]),
                                   [
                                     Case(
-                                      Variable("_Input"),
+                                      Variable(
+                                        "_Input",
+                                        Generated,
+                                      ),
                                       [
                                         CaseClause(
                                           BinaryPattern([
@@ -331,17 +514,22 @@ test_name: generate_abstract_memoization_test
                                               [
                                                 Utf8,
                                               ],
+                                              Generated,
                                             ),
                                             BinaryVariable(
                                               "_Remainder3",
                                               [
                                                 Bytes,
                                               ],
+                                              Generated,
                                             ),
                                           ]),
                                           [
                                             Match(
-                                              VariablePattern("_Position3"),
+                                              VariablePattern(
+                                                "_Position3",
+                                                Generated,
+                                              ),
                                               Apply(
                                                 LocalFunction("advance_position___"),
                                                 [
@@ -351,9 +539,13 @@ test_name: generate_abstract_memoization_test
                                                       [
                                                         Utf8,
                                                       ],
+                                                      Generated,
                                                     ),
                                                   ]),
-                                                  Variable("_Position"),
+                                                  Variable(
+                                                    "_Position",
+                                                    Generated,
+                                                  ),
                                                 ],
                                               ),
                                             ),
@@ -366,11 +558,21 @@ test_name: generate_abstract_memoization_test
                                                     [
                                                       Utf8,
                                                     ],
+                                                    Generated,
                                                   ),
                                                 ]),
-                                                Variable("_Remainder3"),
-                                                Variable("_Position3"),
-                                                Variable("_Memo3"),
+                                                Variable(
+                                                  "_Remainder3",
+                                                  Generated,
+                                                ),
+                                                Variable(
+                                                  "_Position3",
+                                                  Generated,
+                                                ),
+                                                Variable(
+                                                  "_Memo3",
+                                                  Generated,
+                                                ),
                                               ]),
                                             ]),
                                           ],
@@ -383,7 +585,10 @@ test_name: generate_abstract_memoization_test
                                               Atom("error"),
                                               Tuple([
                                                 Atom("no_match"),
-                                                Variable("_Memo3"),
+                                                Variable(
+                                                  "_Memo3",
+                                                  Generated,
+                                                ),
                                               ]),
                                             ]),
                                           ],
@@ -401,7 +606,10 @@ test_name: generate_abstract_memoization_test
                             ]),
                           [
                             Case(
-                              Variable("_Input"),
+                              Variable(
+                                "_Input",
+                                Generated,
+                              ),
                               [
                                 CaseClause(
                                   BinaryPattern([
@@ -410,17 +618,22 @@ test_name: generate_abstract_memoization_test
                                       [
                                         Utf8,
                                       ],
+                                      Generated,
                                     ),
                                     BinaryVariable(
                                       "_Remainder3",
                                       [
                                         Bytes,
                                       ],
+                                      Generated,
                                     ),
                                   ]),
                                   [
                                     Match(
-                                      VariablePattern("_Position3"),
+                                      VariablePattern(
+                                        "_Position3",
+                                        Generated,
+                                      ),
                                       Apply(
                                         LocalFunction("advance_position___"),
                                         [
@@ -430,9 +643,13 @@ test_name: generate_abstract_memoization_test
                                               [
                                                 Utf8,
                                               ],
+                                              Generated,
                                             ),
                                           ]),
-                                          Variable("_Position"),
+                                          Variable(
+                                            "_Position",
+                                            Generated,
+                                          ),
                                         ],
                                       ),
                                     ),
@@ -445,11 +662,21 @@ test_name: generate_abstract_memoization_test
                                             [
                                               Utf8,
                                             ],
+                                            Generated,
                                           ),
                                         ]),
-                                        Variable("_Remainder3"),
-                                        Variable("_Position3"),
-                                        Variable("_Memo"),
+                                        Variable(
+                                          "_Remainder3",
+                                          Generated,
+                                        ),
+                                        Variable(
+                                          "_Position3",
+                                          Generated,
+                                        ),
+                                        Variable(
+                                          "_Memo",
+                                          Generated,
+                                        ),
                                       ]),
                                     ]),
                                   ],
@@ -462,7 +689,10 @@ test_name: generate_abstract_memoization_test
                                       Atom("error"),
                                       Tuple([
                                         Atom("no_match"),
-                                        Variable("_Memo"),
+                                        Variable(
+                                          "_Memo",
+                                          Generated,
+                                        ),
                                       ]),
                                     ]),
                                   ],
@@ -476,39 +706,78 @@ test_name: generate_abstract_memoization_test
                   ]),
                 ),
                 Case(
-                  Variable("_ParseResult"),
+                  Variable(
+                    "_ParseResult",
+                    Generated,
+                  ),
                   [
                     CaseClause(
                       TuplePattern([
                         AtomPattern("ok"),
                         TuplePattern([
-                          VariablePattern("_ParseValue"),
-                          VariablePattern("_ParseRemainder"),
-                          VariablePattern("_ParsePosition"),
-                          VariablePattern("_ParseMemo"),
+                          VariablePattern(
+                            "_ParseValue",
+                            Generated,
+                          ),
+                          VariablePattern(
+                            "_ParseRemainder",
+                            Generated,
+                          ),
+                          VariablePattern(
+                            "_ParsePosition",
+                            Generated,
+                          ),
+                          VariablePattern(
+                            "_ParseMemo",
+                            Generated,
+                          ),
                         ]),
                       ]),
                       [
                         Tuple([
                           Atom("ok"),
                           Tuple([
-                            Variable("_ParseValue"),
-                            Variable("_ParseRemainder"),
-                            Variable("_ParsePosition"),
+                            Variable(
+                              "_ParseValue",
+                              Generated,
+                            ),
+                            Variable(
+                              "_ParseRemainder",
+                              Generated,
+                            ),
+                            Variable(
+                              "_ParsePosition",
+                              Generated,
+                            ),
                             MapUpdate(
-                              Variable("_ParseMemo"),
+                              Variable(
+                                "_ParseMemo",
+                                Generated,
+                              ),
                               [
                                 #(
                                   Tuple([
                                     Atom("inner_plus"),
-                                    Variable("_Offset"),
+                                    Variable(
+                                      "_Offset",
+                                      Generated,
+                                    ),
                                   ]),
                                   Tuple([
                                     Atom("ok"),
                                     Tuple([
-                                      Variable("_ParseValue"),
-                                      Variable("_ParseRemainder"),
-                                      Variable("_ParsePosition"),
+                                      Variable(
+                                        "_ParseValue",
+                                        Generated,
+                                      ),
+                                      Variable(
+                                        "_ParseRemainder",
+                                        Generated,
+                                      ),
+                                      Variable(
+                                        "_ParsePosition",
+                                        Generated,
+                                      ),
                                     ]),
                                   ]),
                                 ),
@@ -522,26 +791,44 @@ test_name: generate_abstract_memoization_test
                       TuplePattern([
                         AtomPattern("error"),
                         TuplePattern([
-                          VariablePattern("_ParseError"),
-                          VariablePattern("_ParseMemo"),
+                          VariablePattern(
+                            "_ParseError",
+                            Generated,
+                          ),
+                          VariablePattern(
+                            "_ParseMemo",
+                            Generated,
+                          ),
                         ]),
                       ]),
                       [
                         Tuple([
                           Atom("error"),
                           Tuple([
-                            Variable("_ParseError"),
+                            Variable(
+                              "_ParseError",
+                              Generated,
+                            ),
                             MapUpdate(
-                              Variable("_ParseMemo"),
+                              Variable(
+                                "_ParseMemo",
+                                Generated,
+                              ),
                               [
                                 #(
                                   Tuple([
                                     Atom("inner_plus"),
-                                    Variable("_Offset"),
+                                    Variable(
+                                      "_Offset",
+                                      Generated,
+                                    ),
                                   ]),
                                   Tuple([
                                     Atom("error"),
-                                    Variable("_ParseError"),
+                                    Variable(
+                                      "_ParseError",
+                                      Generated,
+                                    ),
                                   ]),
                                 ),
                               ],

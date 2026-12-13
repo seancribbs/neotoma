@@ -6,7 +6,7 @@ test_name: generate_abstract_two_item_choice_test
 ---
 [
   Case(
-    Variable("Input"),
+    Variable("Input", Generated),
     [
       CaseClause(
         BinaryPattern([
@@ -14,18 +14,25 @@ test_name: generate_abstract_two_item_choice_test
           BinaryVariable(
             "_Remainder2",
             [Bytes],
+            Generated,
           ),
         ]),
         [
           Match(
-            VariablePattern("_Position2"),
+            VariablePattern(
+              "_Position2",
+              Generated,
+            ),
             Apply(
               LocalFunction("advance_position___"),
               [
                 Binary([
                   BinaryStringField("neotoma"),
                 ]),
-                Variable("Position"),
+                Variable(
+                  "Position",
+                  Generated,
+                ),
               ],
             ),
           ),
@@ -35,9 +42,18 @@ test_name: generate_abstract_two_item_choice_test
               Binary([
                 BinaryStringField("neotoma"),
               ]),
-              Variable("_Remainder2"),
-              Variable("_Position2"),
-              Variable("Memo"),
+              Variable(
+                "_Remainder2",
+                Generated,
+              ),
+              Variable(
+                "_Position2",
+                Generated,
+              ),
+              Variable(
+                "Memo",
+                Generated,
+              ),
             ]),
           ]),
         ],
@@ -46,7 +62,7 @@ test_name: generate_abstract_two_item_choice_test
         Ignore,
         [
           Case(
-            Variable("Input"),
+            Variable("Input", Generated),
             [
               CaseClause(
                 BinaryPattern([
@@ -54,18 +70,25 @@ test_name: generate_abstract_two_item_choice_test
                   BinaryVariable(
                     "_Remainder3",
                     [Bytes],
+                    Generated,
                   ),
                 ]),
                 [
                   Match(
-                    VariablePattern("_Position3"),
+                    VariablePattern(
+                      "_Position3",
+                      Generated,
+                    ),
                     Apply(
                       LocalFunction("advance_position___"),
                       [
                         Binary([
                           BinaryStringField("rocks"),
                         ]),
-                        Variable("Position"),
+                        Variable(
+                          "Position",
+                          Generated,
+                        ),
                       ],
                     ),
                   ),
@@ -75,9 +98,18 @@ test_name: generate_abstract_two_item_choice_test
                       Binary([
                         BinaryStringField("rocks"),
                       ]),
-                      Variable("_Remainder3"),
-                      Variable("_Position3"),
-                      Variable("Memo"),
+                      Variable(
+                        "_Remainder3",
+                        Generated,
+                      ),
+                      Variable(
+                        "_Position3",
+                        Generated,
+                      ),
+                      Variable(
+                        "Memo",
+                        Generated,
+                      ),
                     ]),
                   ]),
                 ],
@@ -89,7 +121,10 @@ test_name: generate_abstract_two_item_choice_test
                     Atom("error"),
                     Tuple([
                       Atom("no_match"),
-                      Variable("Memo"),
+                      Variable(
+                        "Memo",
+                        Generated,
+                      ),
                     ]),
                   ]),
                 ],

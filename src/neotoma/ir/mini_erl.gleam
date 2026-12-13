@@ -16,7 +16,7 @@ pub type Form {
 pub type Expr {
   Atom(String)
   Integer(Int)
-  Variable(String)
+  Variable(name: String, source: VariableSource)
   Tuple(List(Expr))
   ListExpr(List(Expr))
   Binary(List(BinaryField))
@@ -67,7 +67,7 @@ pub type CaseClause {
 pub type Pattern {
   AtomPattern(String)
   TuplePattern(List(Pattern))
-  VariablePattern(String)
+  VariablePattern(name: String, source: VariableSource)
   BinaryPattern(List(BinaryField))
   MapPattern(List(#(Pattern, Pattern)))
   Ignore
@@ -76,7 +76,18 @@ pub type Pattern {
 /// Portion of a binary, either in a pattern or a construction
 pub type BinaryField {
   BinaryStringField(string: String)
-  BinaryVariable(name: String, types: List(BinaryFieldType))
+  BinaryVariable(
+    name: String,
+    types: List(BinaryFieldType),
+    source: VariableSource,
+  )
+}
+
+/// Where a variable was defined, either by our compilation process, or
+/// a user-defined label in the grammar.
+pub type VariableSource {
+  Generated
+  User
 }
 
 pub type BinaryFieldType {

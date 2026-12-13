@@ -329,14 +329,19 @@ fn default_success(value, remainder, position, memo) {
       a.Atom("ok"),
       a.Tuple([
         value,
-        a.Variable(remainder),
-        a.Variable(position),
-        a.Variable(memo),
+        a.Variable(remainder, a.Generated),
+        a.Variable(position, a.Generated),
+        a.Variable(memo, a.Generated),
       ]),
     ]),
   ]
 }
 
 fn default_failure(memo) {
-  [a.Tuple([a.Atom("error"), a.Tuple([a.Atom("no_match"), a.Variable(memo)])])]
+  [
+    a.Tuple([
+      a.Atom("error"),
+      a.Tuple([a.Atom("no_match"), a.Variable(memo, a.Generated)]),
+    ]),
+  ]
 }

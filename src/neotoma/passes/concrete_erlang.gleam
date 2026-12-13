@@ -34,7 +34,7 @@ fn lower_expr(expr: a.Expr) -> syntax.SyntaxTree {
   case expr {
     a.Atom(atom) -> syntax.atom(atom)
     a.Integer(int) -> syntax.abstract(int)
-    a.Variable(var) -> syntax.variable(var)
+    a.Variable(var, _source) -> syntax.variable(var)
     a.Tuple(elements) -> syntax.tuple(list.map(elements, lower_expr))
     a.ListExpr([]) -> syntax.empty_list()
     a.ListExpr(items) -> syntax.list(list.map(items, lower_expr))
@@ -94,7 +94,7 @@ fn lower_pattern(pattern: a.Pattern) -> syntax.SyntaxTree {
   case pattern {
     a.AtomPattern(atom) -> syntax.atom(atom)
     a.TuplePattern(elements) -> syntax.tuple(list.map(elements, lower_pattern))
-    a.VariablePattern(variable) -> syntax.variable(variable)
+    a.VariablePattern(variable, _source) -> syntax.variable(variable)
     a.BinaryPattern(fields) ->
       syntax.binary(list.map(fields, lower_binary_field))
     a.Ignore -> syntax.variable("_")
@@ -111,7 +111,7 @@ fn lower_pattern(pattern: a.Pattern) -> syntax.SyntaxTree {
 fn lower_binary_field(binary_field: a.BinaryField) -> syntax.SyntaxTree {
   case binary_field {
     a.BinaryStringField(string:) -> syntax.binary_field(syntax.string(string))
-    a.BinaryVariable(name:, types:) ->
+    a.BinaryVariable(name:, types:, source: _) ->
       syntax.binary_field_with_types(
         syntax.variable(name),
         list.map(types, lower_binary_field_type),
