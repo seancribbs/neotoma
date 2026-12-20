@@ -1,0 +1,26 @@
+---
+version: 2.0.2
+title: check_labels_in_grammar_test
+---
+[
+  InvalidLabel(
+    "top",
+    "_",
+    Primary(Atomic(Terminal(Anything))),
+  ),
+  InvalidLabel(
+    "top",
+    "%&$&#^&",
+    Primary(Atomic(Nonterminal("other"))),
+  ),
+  InvalidLabel(
+    "other",
+    "-",
+    Primary(Atomic(Nonterminal("other"))),
+  ),
+  InvalidLabel(
+    "other",
+    "	",
+    Primary(Atomic(Terminal(Anything))),
+  ),
+]

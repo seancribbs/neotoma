@@ -1,5 +1,6 @@
 import gleam/result
 import neotoma/ir/grammar as g
+import neotoma/passes/check_labels
 import neotoma/passes/concrete_erlang
 import neotoma/passes/eliminate_dead_matches
 import neotoma/passes/expand_charclasses
@@ -20,9 +21,15 @@ import neotoma/syntax
 pub type CompileError {
   CyclesDetected(prohibit_indirect_lr.CyclesDetected)
   CodeError(syntax.ParseError)
+  InvalidLabels(List(check_labels.InvalidLabel))
 }
 
 pub fn compile(grammar: g.Grammar) -> Result(String, CompileError) {
+  use _ <- result.try(result.map_error(
+    check_labels.check_labels(grammar),
+    InvalidLabels,
+  ))
+
   let phase1 =
     grammar
     |> rename_rules.rename_rules()

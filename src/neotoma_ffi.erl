@@ -1,5 +1,5 @@
 -module(neotoma_ffi).
--export([format/1, plus/0, parse_exprs/1, parse_forms/1]).
+-export([format/1, plus/0, parse_exprs/1, parse_forms/1, unicode_category/1]).
 
 %% NOTE: Ultimately we want to use epp_dodger here so that we can handle forms
 %% that are not valid Erlang syntax but are handled by the preprocessor. However,
@@ -92,3 +92,7 @@ format(Tree) ->
 
 plus() ->
     erl_syntax:operator('+').
+
+unicode_category(<<Char/utf8>>) ->
+    {Category, Class} = unicode:category(Char),
+    {Category, atom_to_binary(Class, utf8)}.

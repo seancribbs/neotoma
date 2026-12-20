@@ -49,6 +49,14 @@ pub fn main() -> Nil {
       Nil
     }
     Error(compile.CodeError(parse_error)) -> handle_parse_errors(parse_error)
+    Error(compile.InvalidLabels(labels)) -> {
+      list.each(labels, fn(il) {
+        io.print_error(
+          "Invalid variable binding '" <> il.binding <> "' in rule " <> il.rule,
+        )
+      })
+      Nil
+    }
   }
 }
 
