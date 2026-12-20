@@ -1,8 +1,3 @@
-/// NOTE: This optimization is likely a no-op because we do not generate code
-/// that would contain unused variables.
-///
-/// In order to validate that this is the case, we likely need some better
-/// examples.
 import gleam/list
 import gleam/pair
 import gleam/set

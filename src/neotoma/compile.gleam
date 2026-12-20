@@ -1,6 +1,7 @@
 import gleam/result
 import neotoma/ir/grammar as g
 import neotoma/passes/concrete_erlang
+import neotoma/passes/eliminate_dead_matches
 import neotoma/passes/expand_charclasses
 import neotoma/passes/expand_repetition
 import neotoma/passes/flatten_cases
@@ -45,6 +46,7 @@ pub fn compile(grammar: g.Grammar) -> Result(String, CompileError) {
   |> flatten_cases.flatten_cases()
   |> uniquify.uniquify()
   |> prune_unused_vars.prune_unused_vars()
+  |> eliminate_dead_matches.eliminate_dead_matches()
   |> generate_prelude.generate_prelude(phase2)
   |> concrete_erlang.lower
   |> syntax.format

@@ -123,8 +123,13 @@ Requirements:
 1. The body of the case clause contains another case with the same subject
 2. The patterns in the inner-case of the candidate clause are not equivalent with a clause in the outer case
 
-- [ ] Dataflow analysis: find which variable bindings in patterns are used
+- [X] Dataflow analysis: find which variable bindings in patterns are used
   in-scope and promote them to real variables, replacing unused with simple
   ignores instead of underscored names. Will help cut down on unused variable
   warnings. For position advancement in the cases of zero-width lookahead, we
   can discard the fresh variable and call entirely.
+
+```erlang
+%% Remove this from generated code
+_ = advance_position(Binary, Position)
+```
